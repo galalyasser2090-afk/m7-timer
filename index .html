@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>M7 TIMER — Your Time, Your Control</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0c0b11;--panel:#15141d;--panel2:#1d1b27;--text:#f7f5ff;--muted:#9b97aa;--line:#2b2838;--accent:#9b7cff;--accent2:#6d4de6;--good:#55d6a0;--shadow:0 24px 80px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#39265c 0%,transparent 42%),var(--bg);color:var(--text);font-family:'Cairo',sans-serif;transition:.25s;background-attachment:fixed}
+body.light{--bg:#f4f2fa;--panel:#fff;--panel2:#f0edf8;--text:#211b30;--muted:#777187;--line:#e4dfef;--accent:#7652df;--accent2:#5b3ac7;--shadow:0 20px 60px #30205b16;background:radial-gradient(ellipse at 50% -15%,#e4d9ff 0%,transparent 45%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible{outline:3px solid #aa91ff;outline-offset:3px}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto;padding:26px 0 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#b59bff,#6846d6);display:grid;place-items:center;font:900 18px Inter,sans-serif;color:white;box-shadow:0 8px 28px #8059ed55;letter-spacing:-1px}.brand h1{font:900 19px Inter,sans-serif;letter-spacing:1.5px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.header-actions{display:flex;gap:9px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-size:18px}
+.hero{text-align:center;margin-bottom:27px}.eyebrow{color:var(--accent);font:700 11px Inter,sans-serif;letter-spacing:3px}.hero h2{font-size:clamp(25px,4vw,39px);margin:9px 0 3px;font-weight:900}.hero p{color:var(--muted);margin:0;font-size:14px}
+.app{background:transparent;border:1px solid transparent;border-radius:28px;box-shadow:none;padding:clamp(16px,3vw,30px);max-width:850px;margin:auto}
+.tabs{display:flex;gap:8px;background:var(--panel2);padding:6px;border-radius:16px;width:min(420px,100%);margin:0 auto 27px}
+.tab{flex:1;padding:11px 15px;border-radius:12px;background:transparent;color:var(--muted);font-weight:800;transition:.2s}.tab.active{background:var(--accent);color:white;box-shadow:0 5px 18px #8d6bea44}
+.timer-face{position:relative;width:100%;margin:0 auto 25px;padding:25px 10px 20px;display:grid;place-items:center}
+.ring{display:none}
+.time-content{position:relative;text-align:center;width:100%}.time-label{font-size:11px;color:var(--muted);letter-spacing:2px;font-weight:700}.time-display{font:800 clamp(42px,10vw,67px)/1.2 Inter,sans-serif;direction:ltr;letter-spacing:1px;margin:15px 0 8px;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:center;gap:clamp(7px,2vw,18px)}.time-sub{font-size:12px;color:var(--muted)}
+.time-display .digit-unit{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:clamp(72px,17vw,112px);padding:15px 8px;border:1px solid var(--line);border-radius:17px;background:var(--panel2);box-shadow:inset 0 1px 0 #ffffff08}
+.time-display .digit-unit b{font:800 clamp(32px,7vw,54px)/1 Inter,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.time-display .digit-unit small{font:700 10px 'Cairo',sans-serif;color:var(--muted);letter-spacing:0}
+.time-display .time-separator{font:800 clamp(25px,5vw,38px)/1 Inter,sans-serif;color:var(--accent);padding-bottom:18px}
+
+.inputs{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 18px;direction:ltr}.time-field{width:91px;text-align:center}.time-field input{width:100%;height:58px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);color:var(--text);text-align:center;font:800 24px Inter,sans-serif;outline:none}.time-field input:focus{border-color:var(--accent)}.time-field label{display:block;color:var(--muted);font-size:11px;margin-top:5px}.colon{font:700 24px Inter,sans-serif;color:var(--muted);padding-bottom:20px}
+.presets{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 23px}.preset{padding:8px 14px;border-radius:30px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700}.preset:hover{border-color:var(--accent);color:var(--accent)}
+.favorites-panel{margin:0 auto 20px;padding:14px 16px;max-width:760px;border:1px solid var(--line);border-radius:18px;background:var(--panel2)}.favorites-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.favorites-head strong{font-size:13px;color:var(--text)}.favorite-save{border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:20px;padding:8px 13px;font:700 12px 'Cairo',sans-serif;cursor:pointer}.favorites-list{display:flex;gap:8px;flex-wrap:wrap}.favorite-item{display:flex;align-items:center;gap:7px;padding:6px 8px 6px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text)}.favorite-load{border:0;background:transparent;color:inherit;font:700 12px 'Cairo',sans-serif;cursor:pointer}.favorite-delete{border:0;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;line-height:1}.favorites-empty{font-size:11px;color:var(--muted)}@media(max-width:540px){.favorites-panel{padding:11px}.favorites-head{align-items:flex-start}.favorite-save{padding:7px 10px}}
+body.clock-only .favorites-panel{display:none!important}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{padding:12px 22px;border-radius:14px;font-weight:800;min-width:125px;transition:.2s}.btn:active{transform:scale(.97)}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;box-shadow:0 8px 24px #7855d744}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{color:#ff858e}.status{text-align:center;color:var(--muted);font-size:12px;margin-top:17px;min-height:22px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:27px 0 12px}.section-title h3{font-size:15px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.multi{max-width:850px;margin:22px auto 0}.add-row{display:flex;gap:9px}.add-row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:11px 13px;color:var(--text)}.mini-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:9px 15px;font-weight:800}
+.timer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}.timer-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.timer-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.timer-card strong{font-size:13px}.remove{background:transparent;color:var(--muted);font-size:17px}.timer-card-time{font:800 26px Inter,sans-serif;direction:ltr;text-align:center;margin:12px 0}.timer-card-actions{display:flex;gap:7px}.timer-card-actions button{flex:1;padding:7px;border-radius:10px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700}.empty{text-align:center;color:var(--muted);font-size:12px;padding:15px;border:1px dashed var(--line);border-radius:15px}
+footer{text-align:center;color:var(--muted);font:10px Inter,sans-serif;letter-spacing:2px;margin-top:34px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#272333;color:white;padding:11px 18px;border-radius:12px;transition:.25s;pointer-events:none;z-index:50;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Full-screen layout */
+body{overflow-x:hidden}.wrap{min-height:100vh;display:flex;flex-direction:column}.app{width:100%;max-width:none;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:540px}.multi{width:100%}
+.timer-face{padding:clamp(20px,5vh,55px) 10px}.time-display .digit-unit{animation:digitIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes digitIn{0%{opacity:.35;transform:translateY(-17px) scale(.94);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.time-display .digit-unit b{transition:transform .16s ease,color .16s ease}
+.time-display .digit-unit.tick b{transform:translateY(5px);color:var(--accent)}
+/* Theme chooser */
+.theme-panel{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px auto 22px}
+.theme-chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800}
+.theme-chip.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel));color:var(--accent)}
+/* Focus clock-only mode */
+body.clock-only{overflow:hidden}
+body.clock-only .wrap>header,body.clock-only .hero,body.clock-only .multi,body.clock-only footer,body.clock-only .tabs,body.clock-only #timeInputs,body.clock-only .presets,body.clock-only .controls,body.clock-only .status,body.clock-only .theme-panel,body.clock-only .background-tools,body.clock-only .clock-exit{display:none!important}
+body.clock-only .wrap{width:100%;height:100vh;padding:0}
+body.clock-only .app{border:0;border-radius:0;box-shadow:none;min-height:100vh;height:100vh;background:transparent;padding:0}
+body.clock-only .timer-face{width:100%;height:100vh;margin:0;padding:20px}
+body.clock-only .time-display .digit-unit{min-width:clamp(95px,20vw,210px);padding:clamp(18px,4vw,38px) 12px;border-radius:clamp(18px,3vw,34px)}
+body.clock-only .time-display .digit-unit b{font-size:clamp(55px,13vw,150px)}
+body.clock-only .time-display .digit-unit small{font-size:clamp(12px,2vw,20px)}
+body.clock-only .time-display .time-separator{font-size:clamp(35px,8vw,90px)}
+.clock-exit{display:none;position:fixed;top:18px;right:18px;z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 15px;border-radius:12px}
+body.clock-only .clock-exit{display:none!important}
+body.theme-rose{--accent:#ef79b5;--accent2:#c64c91}
+body.theme-ocean{--accent:#54b9e8;--accent2:#347fc4}
+body.theme-mint{--accent:#50c9a1;--accent2:#278f78}
+body.theme-sunset{--accent:#ff9a66;--accent2:#e35d78}
+body.theme-lavender{--accent:#b58cff;--accent2:#8158d8}
+body.theme-rose.light{--accent:#d94e98;--accent2:#b63c80}
+body.theme-ocean.light{--accent:#258fc5;--accent2:#236cb0}
+body.theme-mint.light{--accent:#229c78;--accent2:#167c65}
+body.theme-sunset.light{--accent:#df7048;--accent2:#c44d65}
+body.theme-lavender.light{--accent:#8654d9;--accent2:#6338ba}
+@media(max-width:540px){.app{min-height:480px}.time-display{gap:5px}.time-display .digit-unit{min-width:0;flex:1;padding:13px 4px}.time-display .digit-unit b{font-size:clamp(28px,8vw,43px)}.time-display .digit-unit small{font-size:9px}.time-display .time-separator{padding-bottom:17px}}
+
+@media(max-width:540px){.wrap{width:calc(100% - 20px);padding-top:17px}.hero{margin-bottom:20px}.app{border-radius:22px;padding:15px 11px}.time-field{width:76px}.time-field input{height:53px}.btn{min-width:110px;padding:11px 15px}.brand h1{font-size:16px}}
+
+/* Photo backgrounds */
+body.has-photo-bg{background-image:linear-gradient(135deg,#080711b8,#100b1b9c),var(--timer-photo);background-size:cover;background-position:center;background-attachment:fixed}
+body.light.has-photo-bg{background-image:linear-gradient(135deg,#ffffffa8,#f5f0ff9c),var(--timer-photo)}
+body.has-photo-bg .app{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+body.has-photo-bg .timer-card{background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(18px)}
+.background-tools{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 22px;width:100%}
+.background-title{font-size:12px;color:var(--muted);font-weight:800}
+.background-gallery{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.bg-thumb{width:76px;height:54px;border:2px solid transparent;border-radius:13px;background-size:cover;background-position:center;cursor:pointer;box-shadow:0 5px 16px #0003;position:relative;overflow:hidden}
+.bg-thumb.active{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:2px}
+.bg-thumb span{position:absolute;inset:auto 0 0;background:#0008;color:white;font-size:9px;text-align:center;padding:2px}
+.bg-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.bg-action{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 13px;border-radius:12px;font-size:11px;font-weight:800}
+#backgroundFile{display:none}
+body.clock-only .background-tools{display:none!important}
+
+
+/* M7 TIMER — pure black + glass UI */
+:root{--bg:#000!important;--panel:rgba(255,255,255,.055)!important;--panel2:rgba(255,255,255,.075)!important;--text:#f7f7f7!important;--muted:#a2a2a2!important;--line:rgba(255,255,255,.16)!important;--accent:#f4f4f4!important;--accent2:#bdbdbd!important;--shadow:0 22px 70px #000!important}
+html,body{background:#000!important;color:#f7f7f7!important}
+body{background-image:none!important}
+body.light{background:#000!important;color:#f7f7f7!important;--bg:#000!important;--panel:rgba(255,255,255,.055)!important;--panel2:rgba(255,255,255,.075)!important;--text:#f7f7f7!important;--muted:#a2a2a2!important;--line:rgba(255,255,255,.16)!important;--accent:#f4f4f4!important;--accent2:#bdbdbd!important}
+.brand .logo{background:linear-gradient(145deg,#fff,#777)!important;color:#050505!important;box-shadow:0 8px 28px #ffffff18!important}
+.app{background:transparent!important;border:0!important;box-shadow:none!important}
+.tabs,.tab.active,.icon-btn,.preset,.time-field input,.mini-btn,.timer-card,.timer-card-actions button,.clock-exit{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f5f5f5!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tab.active{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 #ffffff22!important}
+.time-display{gap:clamp(8px,2vw,22px)!important}
+.time-display .digit-unit{min-width:clamp(76px,15vw,145px)!important;padding:clamp(13px,2.2vw,24px) 12px!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025))!important;box-shadow:inset 0 1px 0 #ffffff20,0 12px 40px #0008!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;overflow:hidden}
+.time-display .digit-unit b{font-size:clamp(35px,7vw,66px)!important;color:#fff!important;line-height:1!important}
+.time-display .digit-unit small{color:#aaa!important}
+.time-display .time-separator{color:#e7e7e7!important;padding-bottom:18px}
+.rolling-number{display:flex;direction:ltr;gap:0;justify-content:center;align-items:center;line-height:1;overflow:visible}
+.roll-cell{position:relative;display:inline-block;height:1.08em;min-width:.58em;overflow:hidden;line-height:1.08em}
+.roll-current,.roll-old,.roll-new{position:absolute;inset:0;display:block;text-align:center;line-height:1.08em;will-change:transform,opacity}
+.roll-current{transform:translateY(0)}
+.roll-old{animation:rollOut .38s cubic-bezier(.2,.75,.25,1) forwards}
+.roll-new{transform:translateY(-115%);animation:rollIn .42s cubic-bezier(.18,.72,.2,1) forwards}
+@keyframes rollOut{to{transform:translateY(115%);opacity:.15;filter:blur(2px)}}
+@keyframes rollIn{to{transform:translateY(0);opacity:1;filter:blur(0)}}
+.time-display .digit-unit small{margin-top:7px}
+.time-display .digit-unit{gap:2px}
+.controls .primary{background:linear-gradient(135deg,#f4f4f4,#aaa)!important;color:#050505!important;box-shadow:0 8px 24px #ffffff15!important}
+.controls .secondary,.btn.secondary{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.17)!important;color:#fff!important}
+.preset:hover,.theme-chip.active{border-color:#fff!important;color:#fff!important}
+.theme-panel{display:none!important}
+body.has-photo-bg{background-image:linear-gradient(135deg,#0009,#000b),var(--timer-photo)!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+body.has-photo-bg .app{background:transparent!important}
+body.light.has-photo-bg{background-image:linear-gradient(135deg,#0009,#000b),var(--timer-photo)!important}
+@media(max-width:540px){.time-display{gap:4px!important}.time-display .digit-unit{min-width:0!important;flex:1;padding:13px 3px!important;border-radius:16px!important}.time-display .digit-unit b{font-size:clamp(29px,8vw,43px)!important}.time-display .digit-unit small{font-size:9px!important}.roll-cell{min-width:.56em}}
+
+
+/* Responsive tablet + true edge-to-edge clock mode */
+html{min-height:100%;}
+body{min-height:100vh;min-height:100dvh;}
+.wrap{width:min(1100px,calc(100% - 28px));}
+@media (min-width:541px) and (max-width:1100px){
+  .wrap{width:calc(100% - 40px);padding-top:22px;padding-bottom:30px}
+  .app,.multi{width:100%;max-width:100%}
+  .time-display{gap:clamp(8px,2vw,20px)}
+  .time-display .digit-unit{min-width:0;flex:1;padding:clamp(16px,2.5vw,26px) 10px}
+  .time-display .digit-unit b{font-size:clamp(48px,8vw,88px)}
+  .background-gallery{gap:12px}
+  .bg-thumb{width:clamp(76px,11vw,110px);height:clamp(56px,7vw,76px)}
+}
+@media (max-width:540px){
+  .wrap{width:calc(100% - 20px);padding-top:16px;padding-bottom:26px}
+  .app,.multi{width:100%;max-width:100%}
+  .time-display{width:100%}
+}
+body.clock-only{width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden!important;overscroll-behavior:none}
+body.clock-only .wrap{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;display:flex;align-items:stretch;justify-content:stretch}
+body.clock-only .app{width:100%;height:100vh;height:100dvh;min-height:0;max-width:none;margin:0;padding:0;display:flex;align-items:stretch;justify-content:stretch}
+body.clock-only #countdown,body.clock-only #stopwatch{width:100%;height:100%;min-height:0;display:flex;align-items:stretch;justify-content:stretch}
+body.clock-only #countdown[hidden],body.clock-only #stopwatch[hidden]{display:none!important}
+body.clock-only .timer-face{width:100%;height:100%;min-height:0;margin:0;padding:clamp(12px,2.5vmin,34px);display:flex;align-items:center;justify-content:center}
+body.clock-only .time-content{width:100%;max-width:1800px;margin:auto}
+body.clock-only .time-label{font-size:clamp(12px,1.5vmin,22px);letter-spacing:.22em;margin-bottom:clamp(10px,2vmin,26px)}
+body.clock-only .time-display{width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.8vw,30px)}
+body.clock-only .time-display .digit-unit{flex:1 1 0;min-width:0;max-width:none;padding:clamp(10px,2.5vmin,34px) clamp(4px,1.2vw,20px);border-radius:clamp(14px,2.4vmin,32px);gap:clamp(5px,1.4vmin,18px)}
+body.clock-only .time-display .digit-unit b{font-size:clamp(54px,min(17vw,25vh),min(22vw,240px));font-size:clamp(54px,min(17vw,25dvh),min(22vw,240px));line-height:1.08}
+body.clock-only .time-display .digit-unit small{font-size:clamp(10px,1.7vmin,24px)}
+body.clock-only .time-display .time-separator{flex:0 0 auto;font-size:clamp(30px,min(7vw,12vh),110px);padding:0;line-height:1}
+body.clock-only .time-sub{font-size:clamp(11px,1.6vmin,22px);margin-top:clamp(12px,2.5vmin,30px)}
+body.clock-only .clock-exit{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:50}
+@media (orientation:landscape) and (max-height:600px){
+ body.clock-only .timer-face{padding:8px 2vw}
+ body.clock-only .time-label{margin-bottom:5px}
+ body.clock-only .time-display .digit-unit{padding:8px 5px}
+ body.clock-only .time-display .digit-unit b{font-size:clamp(48px,17vh,150px)}
+ body.clock-only .time-display .digit-unit small{font-size:clamp(9px,2.2vh,15px)}
+ body.clock-only .time-sub{margin-top:5px}
+}
+@media (max-width:700px) and (orientation:portrait){
+ body.clock-only .time-display{gap:3px}
+ body.clock-only .time-display .digit-unit{padding:14px 3px;border-radius:14px}
+ body.clock-only .time-display .digit-unit b{font-size:clamp(38px,13vw,92px)}
+ body.clock-only .time-display .time-separator{font-size:clamp(24px,7vw,48px)}
+ body.clock-only .time-display .digit-unit small{font-size:clamp(9px,2.5vw,13px)}
+}
+@media (prefers-reduced-motion:reduce){.roll-old,.roll-new{animation-duration:.01ms!important}}
+
+
+/* Expand the glass digit boxes only. Keep the rest of the website and its layout unchanged. */
+body.clock-expanded .wrap{width:min(1100px,calc(100% - 32px));padding:26px 0 50px}
+body.clock-expanded .app{min-height:540px;padding:clamp(16px,3vw,30px);background:transparent;border:1px solid transparent;box-shadow:none}
+body.clock-expanded .timer-face{min-height:0;height:auto;padding:clamp(18px,3vh,34px) 8px;margin:0 auto 25px}
+body.clock-expanded .time-content{width:100%;max-width:none}
+body.clock-expanded .time-display{width:100%;gap:clamp(6px,1.5vw,18px)}
+body.clock-expanded .time-display .digit-unit{flex:1 1 0;min-width:0;min-height:clamp(150px,27vh,300px);justify-content:center;padding:clamp(20px,4vh,48px) clamp(5px,1vw,16px);border-radius:clamp(18px,2.4vw,32px);}
+body.clock-expanded .time-display .digit-unit b{font-size:clamp(64px,12vw,170px);line-height:1.05}
+body.clock-expanded .time-display .digit-unit small{font-size:clamp(12px,1.5vw,20px)}
+body.clock-expanded .time-display .time-separator{font-size:clamp(32px,6vw,80px)}
+body.clock-expanded .clock-exit{display:none!important}
+@media(max-width:700px){body.clock-expanded .wrap{width:calc(100% - 20px)}body.clock-expanded .app{padding:12px 6px;min-height:0}body.clock-expanded .timer-face{padding:16px 0}body.clock-expanded .time-display{gap:3px}body.clock-expanded .time-display .digit-unit{min-height:clamp(125px,24vh,220px);padding:14px 2px;border-radius:15px}body.clock-expanded .time-display .digit-unit b{font-size:clamp(42px,12vw,92px)}body.clock-expanded .time-display .digit-unit small{font-size:clamp(9px,2.5vw,14px)}body.clock-expanded .time-display .time-separator{font-size:clamp(24px,7vw,48px)}}
+@media(min-width:701px) and (max-width:1100px){body.clock-expanded .time-display .digit-unit{min-height:clamp(170px,25vh,270px)}body.clock-expanded .time-display .digit-unit b{font-size:clamp(70px,11vw,135px)}}
+
+
+/* Final clock-only centering: center the entire clock group in the viewport. */
+body.clock-only .wrap,
+body.clock-only .app,
+body.clock-only #countdown,
+body.clock-only #stopwatch{width:100vw!important;max-width:none!important;margin:0!important;padding:0!important}
+body.clock-only .timer-face{position:relative!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;padding:0!important;display:block!important}
+body.clock-only .time-content{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(1200px,calc(100vw - 48px))!important;max-width:1200px!important;margin:0!important;text-align:center!important}
+body.clock-only .time-display{width:100%!important;margin:14px auto 8px!important;justify-content:center!important;align-items:center!important}
+body.clock-only .time-label,body.clock-only .time-sub{text-align:center!important;width:100%!important}
+@media(max-width:700px){body.clock-only .time-content{width:calc(100vw - 20px)!important}}
+
+
+/* Quick presets and alarm controls */
+.sound-settings{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 20px;padding:12px 15px;width:fit-content;max-width:100%;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:var(--muted);font-size:12px}
+.sound-settings select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:700 12px 'Cairo',sans-serif}
+.sound-settings input[type=range]{width:105px;accent-color:var(--accent)}
+.sound-settings input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+.sound-settings .mute-option{white-space:nowrap}
+@media(max-width:540px){.sound-settings{gap:8px;padding:10px;font-size:11px}.sound-settings input[type=range]{width:82px}}
+body.clock-only .sound-settings{display:none!important}
+
+
+/* M7 glass statistics page */
+.stats-launch{display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.045));color:var(--text);font:800 12px 'Cairo',sans-serif;backdrop-filter:blur(16px);box-shadow:0 8px 25px #0003;transition:.22s}
+.stats-launch:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 30px #9b7cff25}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#55d6a0;box-shadow:0 0 0 0 #55d6a077;animation:statsPulse 1.7s infinite}
+@keyframes statsPulse{70%{box-shadow:0 0 0 8px #55d6a000}100%{box-shadow:0 0 0 0 #55d6a000}}
+.stats-page{position:fixed;inset:0;z-index:80;overflow:auto;padding:28px 18px 50px;background:#000;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.stats-page.open{opacity:1;visibility:visible;transform:translateY(0)}
+.stats-shell{width:min(980px,100%);margin:auto}.stats-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.stats-back{padding:10px 16px;border:1px solid #ffffff24;border-radius:13px;background:#ffffff0c;color:#fff;font:700 13px Cairo,sans-serif}.stats-brand{color:var(--muted);font:700 11px Inter,sans-serif;letter-spacing:2px}
+.stats-title{margin-bottom:24px}.stats-title small{color:var(--muted);font:700 11px Inter,sans-serif;letter-spacing:2px}.stats-title h2{margin:7px 0;font-size:clamp(25px,4vw,38px);font-weight:900;color:#fff}.stats-title p{margin:0;color:var(--muted);font-size:13px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat-card{padding:20px 14px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(18px);text-align:right;box-shadow:0 15px 35px #0005}.stat-card span{display:block;color:var(--muted);font-size:12px}.stat-card b{display:block;margin-top:10px;font:800 clamp(21px,3vw,30px) Inter,sans-serif;color:var(--text);direction:ltr;text-align:right}.stats-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 2px 24px;color:var(--muted);font-size:11px}
+.stats-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.stats-box{padding:19px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}.stats-box h3{margin:0 0 18px;color:var(--text);font-size:14px}.week-bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:10px;height:170px}.week-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}.week-bar-track{height:125px;width:min(28px,100%);display:flex;align-items:flex-end;border-radius:20px;background:#ffffff0a;overflow:hidden}.week-bar{width:100%;min-height:3px;border-radius:20px;background:linear-gradient(180deg,#fff,#999);transition:height .35s}.week-day small{font-size:10px;color:var(--muted)}.week-day b{font:700 9px Inter,sans-serif;color:var(--text)}.recent-list{display:flex;flex-direction:column;gap:9px}.recent-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--text);font-size:11px}.recent-row b{font:700 11px Inter,sans-serif;color:var(--text);direction:ltr}.recent-empty{color:#918aa1;text-align:center;font-size:12px;padding:24px 8px}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats-lower{grid-template-columns:1fr}.stats-page{padding:18px 12px 35px}.stat-card{padding:15px 12px}.stats-top{margin-bottom:22px}.header-actions{gap:6px}.stats-launch{padding:9px 10px;font-size:11px}}
+body.has-photo-bg .stats-page{background-image:linear-gradient(135deg,#000b,#000d),var(--timer-photo);background-size:cover;background-position:center;background-attachment:fixed}
+body.light .stats-page{background-color:#000;color:#f7f7f7}
+.stats-back{border-color:var(--line);background:rgba(255,255,255,.06);color:var(--text)}
+.stats-page .week-bar-track{background:rgba(255,255,255,.09)}
+body.clock-only .stats-launch{display:none!important}
+
+
+/* Digit glyph safety: prevent the rolling animation viewport from shaving off numeral edges. */
+.time-display .digit-unit{overflow:visible!important}
+.time-display .digit-unit b.rolling-number{display:flex;align-items:center;justify-content:center;line-height:1.22!important;overflow:visible!important;padding:.08em 0 .12em}
+.time-display .roll-cell{height:1.22em!important;min-width:.62em!important;line-height:1.22em!important;overflow:hidden;flex:0 0 auto}
+.time-display .roll-current,.time-display .roll-old,.time-display .roll-new{line-height:1.22em!important}
+.time-display .digit-unit b{overflow:visible!important}
+@media(max-width:540px){.time-display .roll-cell{min-width:.57em!important;height:1.2em!important}.time-display .digit-unit b.rolling-number{line-height:1.2!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">M7</div><div><h1>M7 TIMER</h1><small>YOUR TIME. YOUR CONTROL.</small></div></div>
+ <div class="header-actions"><button class="stats-launch" id="openStats"><span class="pulse-dot"></span> إحصائيات</button><button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">☼</button><button class="icon-btn" id="fullBtn" title="تكبير مربعات الساعة" aria-label="تكبير مربعات الساعة">⛶</button></div>
+</header>
+<div class="hero"><div class="eyebrow">FOCUS • TRACK • ACHIEVE</div><h2>وقتك تحت سيطرتك.</h2><p>اضبط وقتك، ابدأ العد، وخلّي كل ثانية محسوبة.</p></div>
+<main class="app">
+ <div class="tabs"><button class="tab active" data-mode="down">عد تنازلي</button><button class="tab" data-mode="up">ساعة إيقاف</button></div>
+ <section id="countdown">
+  <div class="timer-face"><svg class="ring" viewBox="0 0 340 340" aria-hidden="true"><circle class="track" cx="170" cy="170" r="160"/><circle class="progress" id="ringProgress" cx="170" cy="170" r="160"/></svg><div class="time-content"><div class="time-label" id="faceLabel">COUNTDOWN</div><div class="time-display" id="display"><span class="digit-unit"><b>00</b><small>ساعة</small></span><span class="time-separator">:</span><span class="digit-unit"><b>05</b><small>دقيقة</small></span><span class="time-separator">:</span><span class="digit-unit"><b>00</b><small>ثانية</small></span></div><div class="time-sub" id="subDisplay">جاهز للبدء</div></div></div>
+  <div class="inputs" id="timeInputs">
+   <div class="time-field"><input id="hours" type="number" min="0" max="99" value="0" inputmode="numeric" aria-label="الساعات"><label>ساعات</label></div><span class="colon">:</span>
+   <div class="time-field"><input id="minutes" type="number" min="0" max="59" value="5" inputmode="numeric" aria-label="الدقائق"><label>دقائق</label></div><span class="colon">:</span>
+   <div class="time-field"><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="الثواني"><label>ثواني</label></div>
+  </div>
+  <div class="presets"><button class="preset" data-seconds="60">1 دقيقة</button><button class="preset" data-seconds="300">5 دقائق</button><button class="preset" data-seconds="600">10 دقائق</button><button class="preset" data-seconds="1800">30 دقيقة</button><button class="preset" data-seconds="900">15 دقيقة</button><button class="preset" data-seconds="1500">25 دقيقة</button><button class="preset" data-seconds="2700">45 دقيقة</button><button class="preset" data-seconds="3600">ساعة</button><button class="preset" data-seconds="5400">ساعة ونصف</button></div>
+  <div class="favorites-panel"><div class="favorites-head"><strong>★ التايمرات المفضلة</strong><button class="favorite-save" id="saveFavorite">＋ حفظ المدة الحالية</button></div><div class="favorites-list" id="favoritesList"><span class="favorites-empty">احفظ مدة بتحب تستخدمها وهتظهر هنا.</span></div></div>
+  <div class="sound-settings" aria-label="إعدادات صوت التنبيه"><label for="alarmSound">🔔 صوت التنبيه</label><select id="alarmSound"><option value="classic">كلاسيكي</option><option value="bell">جرس</option><option value="digital">رقمي</option><option value="gentle">هادئ</option></select><label class="mute-option"><input type="checkbox" id="muteAlarm"> كتم الصوت</label><label for="alarmVolume">مستوى الصوت</label><input id="alarmVolume" type="range" min="0" max="100" value="65"></div>
+  <div class="theme-panel" aria-label="ألوان التايمر"><button class="theme-chip active" data-theme="lavender">💜 لافندر</button><button class="theme-chip" data-theme="rose">🌸 وردي</button><button class="theme-chip" data-theme="ocean">💙 أزرق</button><button class="theme-chip" data-theme="mint">🌿 منت</button><button class="theme-chip" data-theme="sunset">🧡 شبابي</button></div>
+  <div class="background-tools"><div class="background-title">🖼️ اختار خلفية للساعة</div><div class="background-gallery" id="backgroundGallery">
+   <button class="bg-thumb" data-bg="dream" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&auto=format&fit=crop')"><span>ليل ونجوم</span></button>
+   <button class="bg-thumb" data-bg="pink" style="background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&auto=format&fit=crop')"><span>زهور</span></button>
+   <button class="bg-thumb" data-bg="sea" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop')"><span>بحر</span></button>
+   <button class="bg-thumb" data-bg="forest" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&auto=format&fit=crop')"><span>غابة</span></button>
+   <button class="bg-thumb" data-bg="city" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400&auto=format&fit=crop')"><span>مدينة</span></button>
+   <button class="bg-thumb" data-bg="clouds" style="background-image:url('https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=400&auto=format&fit=crop')"><span>سحاب</span></button>
+  </div><div class="bg-actions"><label class="bg-action" for="backgroundFile">＋ ارفع صورة من جهازك</label><input id="backgroundFile" type="file" accept="image/*"><button class="bg-action" id="removeBackground">إزالة الخلفية</button></div></div>
+  <div class="controls"><button class="btn primary" id="startBtn">▶ ابدأ</button><button class="btn secondary" id="resetBtn">↺ إعادة ضبط</button><button class="btn secondary" id="clockOnlyBtn">⛶ تكبير مربعات الساعة</button></div>
+  <div class="status" id="status">أدخل الوقت أو اختر مدة جاهزة — واضبط صوت التنبيه</div>
+ </section>
+ <section id="stopwatch" hidden>
+  <div class="timer-face"><svg class="ring" viewBox="0 0 340 340" aria-hidden="true"><circle class="track" cx="170" cy="170" r="160"/><circle class="progress" cx="170" cy="170" r="160" stroke-dashoffset="0"/></svg><div class="time-content"><div class="time-label">STOPWATCH</div><div class="time-display" id="stopDisplay"><span class="digit-unit"><b>00</b><small>ساعة</small></span><span class="time-separator">:</span><span class="digit-unit"><b>00</b><small>دقيقة</small></span><span class="time-separator">:</span><span class="digit-unit"><b>00</b><small>ثانية</small></span></div><div class="time-sub" id="stopHundredths">00 جزء من الثانية</div></div></div>
+  <div class="controls"><button class="btn primary" id="stopStart">▶ ابدأ</button><button class="btn secondary" id="stopReset">↺ تصفير</button></div>
+  <div class="status" id="stopStatus">ابدأ قياس الوقت من الصفر</div>
+ </section>
+</main>
+<section class="multi">
+ <div class="section-title"><h3>تايمرات متعددة</h3><span>شغّل أكتر من عداد في نفس الوقت</span></div>
+ <div class="add-row"><input id="timerName" maxlength="35" placeholder="اسم التايمر (مثلاً: مذاكرة)"><button class="mini-btn" id="addTimer">＋ إضافة</button></div>
+ <div class="timer-list" id="timerList"><div class="empty" id="emptyTimers">لسه مفيش تايمرات إضافية — أضف تايمر جديد.</div></div>
+</section>
+<footer>M7 DESIGN © 2026 — MADE TO VALUE YOUR TIME</footer>
+</div>
+<section class="stats-page" id="statsPage" aria-label="لوحة الإحصائيات" aria-hidden="true">
+ <div class="stats-shell">
+  <div class="stats-top"><button class="stats-back" id="closeStats">← الرجوع للتايمر</button><span class="stats-brand">M7 TIMER / INSIGHTS</span></div>
+  <div class="stats-title"><small>YOUR FOCUS OVERVIEW</small><h2>لوحة إحصائياتك</h2><p>تابع وقت تركيزك وإنجازك يوم بعد يوم.</p></div>
+  <div class="stats-grid">
+   <div class="stat-card"><span>تركيز اليوم</span><b id="todayFocus">0 د</b></div>
+   <div class="stat-card"><span>تركيز الأسبوع</span><b id="weekFocus">0 د</b></div>
+   <div class="stat-card"><span>جلسات اليوم</span><b id="todaySessions">0</b></div>
+   <div class="stat-card"><span>جلسات الأسبوع</span><b id="weekSessions">0</b></div>
+  </div>
+  <div class="stats-foot"><span>يتم حفظ بياناتك تلقائيًا على هذا الجهاز</span><span id="statsUpdated">تحديث مباشر</span></div>
+  <div class="stats-lower">
+   <div class="stats-box"><h3>نشاط التركيز خلال الأسبوع</h3><div class="week-bars" id="weekBars"></div></div>
+   <div class="stats-box"><h3>آخر جلسات التركيز</h3><div class="recent-list" id="recentSessions"><div class="recent-empty">لسه مفيش جلسات مسجلة.</div></div></div>
+  </div>
+ </div>
+</section>
+<button class="clock-exit" id="clockExit">✕ خروج من وضع الساعة</button><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const format=s=>{s=Math.max(0,Math.floor(s));return `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};
+let mode='down',total=300,remaining=300,running=false,endAt=0,raf=null,stopElapsed=0,stopStarted=0,stopRunning=false,stopRaf=null;
+const circumference=2*Math.PI*160;
+$('ringProgress').style.strokeDasharray=circumference;
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function readInputs(){let h=Math.max(0,Math.min(99,Number($('hours').value)||0)),m=Math.max(0,Math.min(59,Number($('minutes').value)||0)),s=Math.max(0,Math.min(59,Number($('seconds').value)||0));return h*3600+m*60+s}
+function setInputs(sec){$('hours').value=Math.floor(sec/3600);$('minutes').value=Math.floor(sec%3600/60);$('seconds').value=sec%60}
+function buildRollingUnit(value,label){return `<span class="digit-unit"><b class="rolling-number">${[...value].map(d=>`<span class="roll-cell"><span class="roll-current">${d}</span></span>`).join('')}</b><small>${label}</small></span>`}
+function updateRollingDisplay(host,parts){
+ const labels=['ساعة','دقيقة','ثانية'];
+ if(host.children.length!==5 || !host.querySelector('.rolling-number')) host.innerHTML=parts.map((v,i)=>`${i?'<span class="time-separator">:</span>':''}${buildRollingUnit(v,labels[i])}`).join('');
+ const units=[...host.querySelectorAll('.digit-unit')];
+ parts.forEach((value,i)=>{const cells=units[i].querySelectorAll('.roll-cell');[...value].forEach((digit,j)=>{let cell=cells[j];if(!cell){const number=units[i].querySelector('.rolling-number');cell=document.createElement('span');cell.className='roll-cell';number.append(cell)}const current=cell.querySelector('.roll-current');if(current&&current.textContent!==digit){const old=current.textContent;cell.innerHTML=`<span class="roll-old">${old}</span><span class="roll-new">${digit}</span>`;const incoming=cell.querySelector('.roll-new');incoming.addEventListener('animationend',()=>{cell.innerHTML=`<span class="roll-current">${digit}</span>`},{once:true})}})});
+}
+function renderCountdown(){const parts=format(remaining).split(':');updateRollingDisplay($('display'),parts);$('subDisplay').textContent=running?'العداد يعمل الآن':remaining===0?'انتهى الوقت!':'جاهز للبدء';}
+function beep(){
+ if($('muteAlarm')?.checked)return;
+ try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const kind=$('alarmSound')?.value||'classic';const volume=(Number($('alarmVolume')?.value??65)/100)*.24;
+ const patterns={classic:[660,880,660],bell:[1046,784,1046,1318],digital:[880,0,660,0,880],gentle:[523,659,784]};
+ const notes=patterns[kind]||patterns.classic;notes.forEach((freq,i)=>{if(!freq)return;const t=ctx.currentTime+i*(kind==='digital'?.16:.24),o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='digital'?'square':'sine';o.frequency.setValueAtTime(freq,t);o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,volume),t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='bell'?.32:.19));o.start(t);o.stop(t+(kind==='bell'?.35:.22))});setTimeout(()=>ctx.close().catch(()=>{}),1800);
+ }catch(e){}
+}
+function tick(){if(!running)return;remaining=Math.max(0,(endAt-Date.now())/1000);renderCountdown();if(remaining<=0){running=false;cancelAnimationFrame(raf);$('startBtn').textContent='▶ ابدأ';$('status').textContent='انتهى الوقت — أحسنت!';if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}saveFocusRecord(sessionElapsedMs/1000);sessionElapsedMs=0;beep();toast('⏰ انتهى الوقت!');return}raf=requestAnimationFrame(tick)}
+function startCountdown(){if(running){remaining=Math.max(0,(endAt-Date.now())/1000);if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}running=false;cancelAnimationFrame(raf);$('startBtn').textContent='▶ استكمال';$('status').textContent='متوقف مؤقتًا';renderCountdown();return}if(remaining<=0){let val=readInputs();if(!val){toast('أدخل مدة أكبر من صفر');return}total=remaining=val}endAt=Date.now()+remaining*1000;if(!sessionStartedAt)sessionStartedAt=Date.now();running=true;$('startBtn').textContent='Ⅱ إيقاف مؤقت';$('status').textContent='ركز… الوقت بيعد';tick()}
+function resetCountdown(){if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}if(sessionElapsedMs>0)saveFocusRecord(sessionElapsedMs/1000);sessionElapsedMs=0;running=false;cancelAnimationFrame(raf);total=readInputs();remaining=total;$('startBtn').textContent='▶ ابدأ';$('status').textContent='تمت إعادة ضبط العداد';renderCountdown()}
+$('startBtn').onclick=startCountdown;$('resetBtn').onclick=resetCountdown;
+['hours','minutes','seconds'].forEach(id=>$(id).addEventListener('change',()=>{if(!running){total=remaining=readInputs();renderCountdown()}}));
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{running=false;cancelAnimationFrame(raf);total=remaining=Number(b.dataset.seconds);setInputs(total);$('startBtn').textContent='▶ ابدأ';$('status').textContent='تم اختيار مدة جاهزة';renderCountdown()});
+// Favorite timer durations are stored locally on this device.
+let favoriteTimers=[];
+try{favoriteTimers=JSON.parse(localStorage.getItem('m7FavoriteTimers')||'[]');if(!Array.isArray(favoriteTimers))favoriteTimers=[]}catch(e){favoriteTimers=[]}
+function saveFavoriteTimers(){localStorage.setItem('m7FavoriteTimers',JSON.stringify(favoriteTimers))}
+function formatFavoriteName(sec){if(sec>=3600&&sec%3600===0)return `${sec/3600} ساعة`;if(sec>=60&&sec%60===0)return `${sec/60} دقيقة`;return format(sec)}
+function renderFavoriteTimers(){const host=$('favoritesList');host.innerHTML='';if(!favoriteTimers.length){host.innerHTML='<span class="favorites-empty">احفظ مدة بتحب تستخدمها وهتظهر هنا.</span>';return}favoriteTimers.forEach((item,index)=>{const chip=document.createElement('div');chip.className='favorite-item';const load=document.createElement('button');load.className='favorite-load';load.textContent=`★ ${item.name||formatFavoriteName(item.seconds)}`;load.title='استخدام هذه المدة';load.onclick=()=>{running=false;cancelAnimationFrame(raf);total=remaining=Number(item.seconds);setInputs(total);$('startBtn').textContent='▶ ابدأ';$('status').textContent='تم اختيار مدة مفضلة';renderCountdown();toast('تم تحميل المدة المفضلة ⭐')};const del=document.createElement('button');del.className='favorite-delete';del.textContent='×';del.title='حذف من المفضلة';del.setAttribute('aria-label','حذف المدة المفضلة');del.onclick=()=>{favoriteTimers.splice(index,1);saveFavoriteTimers();renderFavoriteTimers()};chip.append(load,del);host.append(chip)})}
+$('saveFavorite').onclick=()=>{const seconds=running?Math.max(0,Math.ceil((endAt-Date.now())/1000)):readInputs();if(!seconds){toast('اختار مدة أكبر من صفر الأول');return}if(favoriteTimers.some(x=>Number(x.seconds)===seconds)){toast('المدة دي محفوظة بالفعل ⭐');return}const suggested=formatFavoriteName(seconds);const name=prompt('اكتب اسم للمدة المفضلة (أو اضغط إلغاء لاستخدام الوقت نفسه):',suggested);if(name===null)return;favoriteTimers.push({seconds,name:name.trim()||suggested});saveFavoriteTimers();renderFavoriteTimers();toast('اتحفظت في المفضلة ⭐')};
+renderFavoriteTimers();
+// Focus statistics are stored locally by calendar date.
+let focusRecords=[];try{focusRecords=JSON.parse(localStorage.getItem('m7FocusRecords')||'[]');if(!Array.isArray(focusRecords))focusRecords=[]}catch(e){focusRecords=[]}
+// localStorage is browser-profile/device specific and survives closing the tab or browser. It is not shared with other devices.
+function saveFocusRecord(seconds){seconds=Math.max(0,Math.floor(seconds));if(seconds<5)return;focusRecords.push({date:new Date().toISOString(),seconds});focusRecords=focusRecords.slice(-1000);try{localStorage.setItem('m7FocusRecords',JSON.stringify(focusRecords))}catch(e){toast('مساحة التخزين ممتلئة؛ لم نتمكن من حفظ الإحصائيات')}renderFocusStats()}
+function dayKey(d){return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
+function prettyFocus(seconds){if(seconds<60)return `${seconds} ث`;const m=Math.floor(seconds/60),h=Math.floor(m/60);return h?`${h} س ${m%60} د`:`${m} د`}
+function renderFocusStats(){
+ const now=new Date(),today=dayKey(now),weekStart=new Date(now);weekStart.setHours(0,0,0,0);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));
+ const todayRows=focusRecords.filter(r=>dayKey(new Date(r.date))===today),weekRows=focusRecords.filter(r=>new Date(r.date)>=weekStart);
+ $('todayFocus').textContent=prettyFocus(todayRows.reduce((a,r)=>a+r.seconds,0));$('weekFocus').textContent=prettyFocus(weekRows.reduce((a,r)=>a+r.seconds,0));$('todaySessions').textContent=todayRows.length;$('weekSessions').textContent=weekRows.length;
+ const names=['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];let bars='';
+ for(let i=0;i<7;i++){const d=new Date(weekStart);d.setDate(weekStart.getDate()+i);const rows=focusRecords.filter(r=>dayKey(new Date(r.date))===dayKey(d));const secs=rows.reduce((a,r)=>a+r.seconds,0);const mins=Math.round(secs/60);const height=Math.max(3,Math.min(100,secs/Math.max(3600,...weekRows.map(x=>x.seconds))*100));bars+=`<div class="week-day"><b>${mins?mins+'د':'—'}</b><div class="week-bar-track"><div class="week-bar" style="height:${secs?height:2}%"></div></div><small>${names[i]}</small></div>`}
+ $('weekBars').innerHTML=bars;
+ const recent=[...focusRecords].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);$('recentSessions').innerHTML=recent.length?recent.map(r=>{const d=new Date(r.date);return `<div class="recent-row"><span>${d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})} • ${d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span><b>${prettyFocus(r.seconds)}</b></div>`}).join(''):'<div class="recent-empty">لسه مفيش جلسات مسجلة.<br>ابدأ أول جلسة تركيز وهتظهر هنا.</div>';
+ $('statsUpdated').textContent='آخر تحديث: '+now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+}
+renderFocusStats();
+function openStatsPage(){renderFocusStats();$('statsPage').classList.add('open');$('statsPage').setAttribute('aria-hidden','false');document.body.classList.add('stats-open')}
+function closeStatsPage(){$('statsPage').classList.remove('open');$('statsPage').setAttribute('aria-hidden','true');document.body.classList.remove('stats-open')}
+$('openStats').onclick=openStatsPage;$('closeStats').onclick=closeStatsPage;
+let sessionStartedAt=0,sessionElapsedMs=0;
+let lastStopKey='';
+window.addEventListener('pagehide',()=>{if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}if(sessionElapsedMs>0){const seconds=sessionElapsedMs/1000;sessionElapsedMs=0;saveFocusRecord(seconds)}});
+function stopTick(){if(!stopRunning)return;let ms=stopElapsed+(Date.now()-stopStarted);let sec=ms/1000;const parts=format(sec).split(':');const key=parts.join(':');if(key!==lastStopKey){updateRollingDisplay($('stopDisplay'),parts);lastStopKey=key}$('stopHundredths').textContent=pad(Math.floor(ms%1000/10))+' جزء من الثانية';stopRaf=requestAnimationFrame(stopTick)}
+$('stopStart').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false;cancelAnimationFrame(stopRaf);$('stopStart').textContent='▶ استكمال';$('stopStatus').textContent='متوقف مؤقتًا'}else{stopStarted=Date.now();stopRunning=true;$('stopStart').textContent='Ⅱ إيقاف مؤقت';$('stopStatus').textContent='يتم حساب الوقت';stopTick()}};
+$('stopReset').onclick=()=>{stopRunning=false;stopElapsed=0;cancelAnimationFrame(stopRaf);updateRollingDisplay($('stopDisplay'),['00','00','00']);lastStopKey='00:00:00';$('stopHundredths').textContent='00 جزء من الثانية';$('stopStart').textContent='▶ ابدأ';$('stopStatus').textContent='تم تصفير ساعة الإيقاف'};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('countdown').hidden=mode!=='down';$('stopwatch').hidden=mode!=='up'});
+$('themeBtn').style.display='none';document.body.classList.remove('light');
+$('fullBtn').onclick=()=>document.body.classList.contains('clock-expanded')?exitClockOnly():enterClockOnly();
+const themeNames=['rose','ocean','mint','sunset','lavender'];
+document.querySelectorAll('.theme-chip').forEach(btn=>btn.onclick=()=>{document.body.classList.remove(...themeNames.map(x=>'theme-'+x));document.body.classList.add('theme-'+btn.dataset.theme);document.querySelectorAll('.theme-chip').forEach(x=>x.classList.toggle('active',x===btn));localStorage.setItem('m7color',btn.dataset.theme)});
+document.body.classList.remove(...themeNames.map(x=>'theme-'+x));
+function enterClockOnly(){document.body.classList.add('clock-expanded','clock-only');$('clockOnlyBtn').textContent='⤢ تصغير المربعات';$('clockOnlyBtn').setAttribute('aria-pressed','true');$('fullBtn').setAttribute('aria-pressed','true');}
+function exitClockOnly(){document.body.classList.remove('clock-expanded','clock-only');$('clockOnlyBtn').textContent='⛶ تكبير مربعات الساعة';$('clockOnlyBtn').setAttribute('aria-pressed','false');$('fullBtn').setAttribute('aria-pressed','false');}
+$('clockOnlyBtn').onclick=()=>document.body.classList.contains('clock-expanded')?exitClockOnly():enterClockOnly();$('clockExit').onclick=exitClockOnly;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('statsPage').classList.contains('open'))closeStatsPage();else exitClockOnly()}});
+
+// Background presets and personal uploads (stored locally in this browser)
+const backgroundPresets={
+ dream:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=2000&auto=format&fit=crop",
+ pink:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=2000&auto=format&fit=crop",
+ sea:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&auto=format&fit=crop",
+ forest:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=2000&auto=format&fit=crop",
+ city:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=2000&auto=format&fit=crop",
+ clouds:"https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=2000&auto=format&fit=crop"
+};
+function setPhotoBackground(url,key){if(!url){document.body.classList.remove('has-photo-bg');document.body.style.removeProperty('--timer-photo');localStorage.removeItem('m7background');document.querySelectorAll('.bg-thumb').forEach(x=>x.classList.remove('active'));return}
+ document.body.style.setProperty('--timer-photo',`url("${url.replace(/\"/g,'%22')}")`);document.body.classList.add('has-photo-bg');if(key)localStorage.setItem('m7background',key);document.querySelectorAll('.bg-thumb').forEach(x=>x.classList.toggle('active',x.dataset.bg===key));}
+document.querySelectorAll('.bg-thumb').forEach(btn=>btn.addEventListener('click',()=>setPhotoBackground(backgroundPresets[btn.dataset.bg],btn.dataset.bg)));
+$('removeBackground').onclick=()=>setPhotoBackground(null);
+function openBackgroundDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('M7TimerBackgrounds',1);req.onupgradeneeded=()=>req.result.createObjectStore('images');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveUploadedBackground(blob){const db=await openBackgroundDB();return new Promise((resolve,reject)=>{const tx=db.transaction('images','readwrite');tx.objectStore('images').put(blob,'custom');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function loadUploadedBackground(){try{const db=await openBackgroundDB();return await new Promise((resolve,reject)=>{const req=db.transaction('images').objectStore('images').get('custom');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)})}catch(e){return null}}
+$('backgroundFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('اختار ملف صورة فقط');return}if(file.size>15*1024*1024){toast('حجم الصورة كبير — اختار صورة أقل من 15 ميجابايت');e.target.value='';return}try{await saveUploadedBackground(file);const url=URL.createObjectURL(file);setPhotoBackground(url,'custom');document.querySelectorAll('.bg-thumb').forEach(x=>x.classList.remove('active'));toast('تم حفظ خلفيتك على هذا الجهاز ✨')}catch(err){toast('تعذر حفظ الصورة في المتصفح')}e.target.value=''});
+(async()=>{const saved=localStorage.getItem('m7background');if(saved==='custom'){const blob=await loadUploadedBackground();if(blob){const url=URL.createObjectURL(blob);setPhotoBackground(url,'custom');document.querySelectorAll('.bg-thumb').forEach(x=>x.classList.remove('active'))}}else if(backgroundPresets[saved])setPhotoBackground(backgroundPresets[saved],saved)})();
+
+let extraTimers=[],extraId=0;
+function renderExtras(){let host=$('timerList');host.innerHTML='';if(!extraTimers.length){host.innerHTML='<div class="empty">لسه مفيش تايمرات إضافية — أضف تايمر جديد.</div>';return}
+extraTimers.forEach(t=>{let card=document.createElement('div');card.className='timer-card';let top=document.createElement('div');top.className='timer-card-top';let name=document.createElement('strong');name.textContent=t.name;let del=document.createElement('button');del.className='remove';del.textContent='×';del.title='حذف';del.onclick=()=>{extraTimers=extraTimers.filter(x=>x.id!==t.id);renderExtras()};top.append(name,del);let time=document.createElement('div');time.className='timer-card-time';time.textContent=format(t.left);let actions=document.createElement('div');actions.className='timer-card-actions';let toggle=document.createElement('button');toggle.textContent=t.running?'إيقاف مؤقت':t.left===0?'إعادة تشغيل':'تشغيل';toggle.onclick=()=>{if(t.running){t.left=Math.max(0,(t.end-Date.now())/1000);t.running=false}else{if(t.left<=0)t.left=t.initial;t.end=Date.now()+t.left*1000;t.running=true}renderExtras()};let reset=document.createElement('button');reset.textContent='إعادة ضبط';reset.onclick=()=>{t.running=false;t.left=t.initial;renderExtras()};actions.append(toggle,reset);card.append(top,time,actions);host.append(card)})}
+$('addTimer').onclick=()=>{let name=$('timerName').value.trim()||`تايمر ${extraTimers.length+1}`;extraTimers.push({id:++extraId,name,initial:300,left:300,running:false,end:0});$('timerName').value='';renderExtras();toast('تمت إضافة تايمر لمدة 5 دقائق')};
+setInterval(()=>{let changed=false;extraTimers.forEach(t=>{if(t.running){t.left=Math.max(0,(t.end-Date.now())/1000);if(t.left<=0){t.running=false;beep();toast(`انتهى تايمر ${t.name}`)}changed=true}});if(changed)renderExtras()},250);
+// Persist sound and appearance preferences.
+try{const snd=JSON.parse(localStorage.getItem('m7SoundPrefs')||'null');if(snd){$('alarmSound').value=snd.kind||'classic';$('muteAlarm').checked=!!snd.mute;$('alarmVolume').value=snd.volume??65}}catch(e){}
+['alarmSound','muteAlarm','alarmVolume'].forEach(id=>$(id).addEventListener('change',()=>{localStorage.setItem('m7SoundPrefs',JSON.stringify({kind:$('alarmSound').value,mute:$('muteAlarm').checked,volume:$('alarmVolume').value}))}));
+total=remaining=readInputs();renderCountdown();
+</script>
+</body>
+</html>
