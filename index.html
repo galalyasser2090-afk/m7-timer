@@ -368,7 +368,7 @@ renderFavoriteTimers();
 // Focus statistics are stored locally by calendar date.
 let focusRecords=[];try{focusRecords=JSON.parse(localStorage.getItem('m7FocusRecords')||'[]');if(!Array.isArray(focusRecords))focusRecords=[]}catch(e){focusRecords=[]}
 // localStorage is browser-profile/device specific and survives closing the tab or browser. It is not shared with other devices.
-function saveFocusRecord(seconds){seconds=Math.max(0,Math.floor(seconds));if(seconds<5)return;focusRecords.push({date:new Date().toISOString(),seconds});focusRecords=focusRecords.slice(-1000);try{localStorage.setItem('m7FocusRecords',JSON.stringify(focusRecords))}catch(e){toast('مساحة التخزين ممتلئة؛ لم نتمكن من حفظ الإحصائيات')}renderFocusStats()}
+function saveFocusRecord(seconds,type='countdown'){seconds=Math.max(0,Math.floor(seconds));if(seconds<5)return;focusRecords.push({date:new Date().toISOString(),seconds,type});focusRecords=focusRecords.slice(-1000);try{localStorage.setItem('m7FocusRecords',JSON.stringify(focusRecords))}catch(e){toast('مساحة التخزين ممتلئة؛ لم نتمكن من حفظ الإحصائيات')}renderFocusStats()}
 function dayKey(d){return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
 function prettyFocus(seconds){if(seconds<60)return `${seconds} ث`;const m=Math.floor(seconds/60),h=Math.floor(m/60);return h?`${h} س ${m%60} د`:`${m} د`}
 function renderFocusStats(){
@@ -439,11 +439,12 @@ function openStatsPage(){renderFocusStats();$('statsPage').classList.add('open')
 function closeStatsPage(){$('statsPage').classList.remove('open');$('statsPage').setAttribute('aria-hidden','true');document.body.classList.remove('stats-open')}
 $('openStats').onclick=openStatsPage;$('closeStats').onclick=closeStatsPage;
 let sessionStartedAt=0,sessionElapsedMs=0;
-let lastStopKey='';
-window.addEventListener('pagehide',()=>{if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}if(sessionElapsedMs>0){const seconds=sessionElapsedMs/1000;sessionElapsedMs=0;saveFocusRecord(seconds)}});
+let lastStopKey='',stopSessionStartedAt=0;
+function finishStopwatchRecord(){if(!stopSessionStartedAt)return;const seconds=(Date.now()-stopSessionStartedAt)/1000;stopSessionStartedAt=0;saveFocusRecord(seconds,'stopwatch')}
+window.addEventListener('pagehide',()=>{if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}if(sessionElapsedMs>0){const seconds=sessionElapsedMs/1000;sessionElapsedMs=0;saveFocusRecord(seconds,'countdown')}if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false}finishStopwatchRecord()});
 function stopTick(){if(!stopRunning)return;let ms=stopElapsed+(Date.now()-stopStarted);let sec=ms/1000;const parts=format(sec).split(':');const key=parts.join(':');if(key!==lastStopKey){updateRollingDisplay($('stopDisplay'),parts);lastStopKey=key}$('stopHundredths').textContent=pad(Math.floor(ms%1000/10))+' جزء من الثانية';stopRaf=requestAnimationFrame(stopTick)}
-$('stopStart').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false;cancelAnimationFrame(stopRaf);$('stopStart').textContent='▶ استكمال';$('stopStatus').textContent='متوقف مؤقتًا'}else{stopStarted=Date.now();stopRunning=true;$('stopStart').textContent='Ⅱ إيقاف مؤقت';$('stopStatus').textContent='يتم حساب الوقت';stopTick()}};
-$('stopReset').onclick=()=>{stopRunning=false;stopElapsed=0;cancelAnimationFrame(stopRaf);updateRollingDisplay($('stopDisplay'),['00','00','00']);lastStopKey='00:00:00';$('stopHundredths').textContent='00 جزء من الثانية';$('stopStart').textContent='▶ ابدأ';$('stopStatus').textContent='تم تصفير ساعة الإيقاف'};
+$('stopStart').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false;cancelAnimationFrame(stopRaf);finishStopwatchRecord();$('stopStart').textContent='▶ استكمال';$('stopStatus').textContent='متوقف مؤقتًا'}else{stopStarted=Date.now();stopSessionStartedAt=Date.now();stopRunning=true;$('stopStart').textContent='Ⅱ إيقاف مؤقت';$('stopStatus').textContent='يتم حساب الوقت';stopTick()}};
+$('stopReset').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false}finishStopwatchRecord();stopElapsed=0;cancelAnimationFrame(stopRaf);updateRollingDisplay($('stopDisplay'),['00','00','00']);lastStopKey='00:00:00';$('stopHundredths').textContent='00 جزء من الثانية';$('stopStart').textContent='▶ ابدأ';$('stopStatus').textContent='تم تصفير ساعة الإيقاف'};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('countdown').hidden=mode!=='down';$('stopwatch').hidden=mode!=='up'});
 $('themeBtn').style.display='none';document.body.classList.remove('light');
 $('fullBtn').onclick=()=>document.body.classList.contains('clock-expanded')?exitClockOnly():enterClockOnly();
