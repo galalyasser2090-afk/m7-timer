@@ -61,6 +61,8 @@ body.clock-only .time-display .digit-unit b{font-size:clamp(55px,13vw,150px)}
 body.clock-only .time-display .digit-unit small{font-size:clamp(12px,2vw,20px)}
 body.clock-only .time-display .time-separator{font-size:clamp(35px,8vw,90px)}
 .clock-exit{display:none;position:fixed;top:18px;right:18px;z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 15px;border-radius:12px}
+.clock-shrink{display:none;position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:60;padding:10px 15px;border:1px solid rgba(255,255,255,.22);border-radius:13px;background:rgba(20,20,20,.72);color:#fff;font:800 12px Cairo,sans-serif;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px #0005}
+body.clock-only .clock-shrink{display:block}
 body.clock-only .clock-exit{display:none!important}
 body.theme-rose{--accent:#ef79b5;--accent2:#c64c91}
 body.theme-ocean{--accent:#54b9e8;--accent2:#347fc4}
@@ -224,8 +226,11 @@ body.clock-only .sound-settings{display:none!important}
 .stats-page.open{opacity:1;visibility:visible;transform:translateY(0)}
 .stats-shell{width:min(980px,100%);margin:auto}.stats-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.stats-back{padding:10px 16px;border:1px solid #ffffff24;border-radius:13px;background:#ffffff0c;color:#fff;font:700 13px Cairo,sans-serif}.stats-brand{color:var(--muted);font:700 11px Inter,sans-serif;letter-spacing:2px}
 .stats-title{margin-bottom:24px}.stats-title small{color:var(--muted);font:700 11px Inter,sans-serif;letter-spacing:2px}.stats-title h2{margin:7px 0;font-size:clamp(25px,4vw,38px);font-weight:900;color:#fff}.stats-title p{margin:0;color:var(--muted);font-size:13px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat-card{padding:20px 14px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(18px);text-align:right;box-shadow:0 15px 35px #0005}.stat-card span{display:block;color:var(--muted);font-size:12px}.stat-card b{display:block;margin-top:10px;font:800 clamp(21px,3vw,30px) Inter,sans-serif;color:var(--text);direction:ltr;text-align:right}.stats-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 2px 24px;color:var(--muted);font-size:11px}
-.stats-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.stats-box{padding:19px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}.stats-box h3{margin:0 0 18px;color:var(--text);font-size:14px}.week-bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:10px;height:170px}.week-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}.week-bar-track{height:125px;width:min(28px,100%);display:flex;align-items:flex-end;border-radius:20px;background:#ffffff0a;overflow:hidden}.week-bar{width:100%;min-height:3px;border-radius:20px;background:linear-gradient(180deg,#fff,#999);transition:height .35s}.week-day small{font-size:10px;color:var(--muted)}.week-day b{font:700 9px Inter,sans-serif;color:var(--text)}.recent-list{display:flex;flex-direction:column;gap:9px}.recent-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--text);font-size:11px}.recent-row b{font:700 11px Inter,sans-serif;color:var(--text);direction:ltr}.recent-empty{color:#918aa1;text-align:center;font-size:12px;padding:24px 8px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat-card{padding:20px 14px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(18px);text-align:right;box-shadow:0 15px 35px #0005}.stat-card span{display:block;color:var(--muted);font-size:12px}.stat-card b{display:block;margin-top:10px;font:800 clamp(21px,3vw,30px) Inter,sans-serif;color:var(--text);direction:ltr;text-align:right}.stat-trend{display:flex;align-items:center;gap:7px;margin-top:12px;direction:rtl;font:700 11px Cairo,sans-serif;color:var(--muted)}.stat-trend .trend-arrow{width:25px;height:25px;display:grid;place-items:center;border-radius:9px;font:900 17px Inter,sans-serif;background:rgba(255,255,255,.07);transition:box-shadow .25s,text-shadow .25s,transform .25s}.stat-trend.up{color:#45ff9a;text-shadow:0 0 8px rgba(35,255,139,.38)}.stat-trend.up .trend-arrow{color:#45ff9a;background:rgba(35,255,139,.15);border:1px solid rgba(69,255,154,.45);box-shadow:0 0 7px rgba(35,255,139,.55),0 0 17px rgba(35,255,139,.3),inset 0 0 8px rgba(35,255,139,.12);text-shadow:0 0 8px #45ff9a;transform:translateY(-1px)}.stat-trend.down{color:#ff5364;text-shadow:0 0 8px rgba(255,45,69,.4)}.stat-trend.down .trend-arrow{color:#ff5364;background:rgba(255,45,69,.15);border:1px solid rgba(255,83,100,.48);box-shadow:0 0 7px rgba(255,45,69,.58),0 0 17px rgba(255,45,69,.32),inset 0 0 8px rgba(255,45,69,.12);text-shadow:0 0 8px #ff5364;transform:translateY(1px)}.stat-trend.flat{color:var(--muted)}.stat-trend small{font-size:10px;font-weight:600;color:var(--muted)}.stats-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 2px 24px;color:var(--muted);font-size:11px}
+.stats-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.chart-box{min-width:0}.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}.chart-heading h3{margin:0}.chart-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10px}.chart-legend span{display:flex;align-items:center;gap:6px}.chart-legend i{display:inline-block;width:18px;height:3px;border-radius:5px}.legend-blue{background:#4b91f0}.legend-purple{background:#7650b8}.activity-chart{width:100%;height:290px;direction:ltr;overflow:hidden}.activity-chart svg{display:block;width:100%;height:100%;overflow:visible}.activity-chart text{font-family:Inter,'Cairo',sans-serif;fill:var(--muted);font-size:10px}.activity-chart .grid-line{stroke:rgba(255,255,255,.12);stroke-width:1}.activity-chart .focus-line{fill:none;stroke:#4b91f0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.activity-chart .sessions-line{fill:none;stroke:#7650b8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.activity-chart .focus-dot{fill:#4b91f0}.activity-chart .sessions-dot{fill:#7650b8}
+@media(max-width:700px){.activity-chart{height:240px}.chart-heading{align-items:flex-start;flex-direction:column}.chart-legend{gap:12px}}
+.stats-box{padding:19px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}.stats-box h3{margin:0 0 18px;color:var(--text);font-size:14px}.week-bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:10px;height:170px}.week-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}.week-bar-track{height:125px;width:min(28px,100%);display:flex;align-items:flex-end;border-radius:20px;background:#ffffff0a;overflow:hidden}.week-bar{width:100%;min-height:3px;border-radius:20px;background:linear-gradient(180deg,#fff,#999);transition:height .35s}.week-day small{font-size:10px;color:var(--muted)}.week-day b{font:700 9px Inter,sans-serif;color:var(--text)}.week-day.is-today small{color:#fff;font-weight:900}.week-day.is-today .week-bar{box-shadow:0 0 16px #ffffff45}.recent-list{display:flex;flex-direction:column;gap:9px}.recent-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--text);font-size:11px}.recent-row b{font:700 11px Inter,sans-serif;color:var(--text);direction:ltr}.recent-empty{color:#918aa1;text-align:center;font-size:12px;padding:24px 8px}
 @media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats-lower{grid-template-columns:1fr}.stats-page{padding:18px 12px 35px}.stat-card{padding:15px 12px}.stats-top{margin-bottom:22px}.header-actions{gap:6px}.stats-launch{padding:9px 10px;font-size:11px}}
 body.has-photo-bg .stats-page{background-image:linear-gradient(135deg,#000b,#000d),var(--timer-photo);background-size:cover;background-position:center;background-attachment:fixed}
 body.light .stats-page{background-color:#000;color:#f7f7f7}
@@ -308,19 +313,19 @@ body.clock-only .stats-launch{display:none!important}
   <div class="stats-top"><button class="stats-back" id="closeStats">← الرجوع للتايمر</button><span class="stats-brand">M7 TIMER / INSIGHTS</span></div>
   <div class="stats-title"><small>YOUR FOCUS OVERVIEW</small><h2>لوحة إحصائياتك</h2><p>تابع وقت تركيزك وإنجازك يوم بعد يوم.</p></div>
   <div class="stats-grid">
-   <div class="stat-card"><span>تركيز اليوم</span><b id="todayFocus">0 د</b></div>
-   <div class="stat-card"><span>تركيز الأسبوع</span><b id="weekFocus">0 د</b></div>
-   <div class="stat-card"><span>جلسات اليوم</span><b id="todaySessions">0</b></div>
-   <div class="stat-card"><span>جلسات الأسبوع</span><b id="weekSessions">0</b></div>
+   <div class="stat-card"><span>تركيز اليوم</span><b id="todayFocus">0 د</b><div class="stat-trend" id="todayFocusTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
+   <div class="stat-card"><span>تركيز الأسبوع</span><b id="weekFocus">0 د</b><div class="stat-trend" id="weekFocusTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
+   <div class="stat-card"><span>جلسات اليوم</span><b id="todaySessions">0</b><div class="stat-trend" id="todaySessionsTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
+   <div class="stat-card"><span>جلسات الأسبوع</span><b id="weekSessions">0</b><div class="stat-trend" id="weekSessionsTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
   </div>
   <div class="stats-foot"><span>يتم حفظ بياناتك تلقائيًا على هذا الجهاز</span><span id="statsUpdated">تحديث مباشر</span></div>
   <div class="stats-lower">
-   <div class="stats-box"><h3>نشاط التركيز خلال الأسبوع</h3><div class="week-bars" id="weekBars"></div></div>
+   <div class="stats-box chart-box"><div class="chart-heading"><h3>نشاطك وإحصائياتك</h3><div class="chart-legend"><span><i class="legend-blue"></i>وقت التركيز</span><span><i class="legend-purple"></i>عدد الجلسات</span></div></div><div class="activity-chart" id="activityChart" role="img" aria-label="رسم بياني لوقت التركيز وعدد الجلسات خلال آخر 60 يوم"></div></div>
    <div class="stats-box"><h3>آخر جلسات التركيز</h3><div class="recent-list" id="recentSessions"><div class="recent-empty">لسه مفيش جلسات مسجلة.</div></div></div>
   </div>
  </div>
 </section>
-<button class="clock-exit" id="clockExit">✕ خروج من وضع الساعة</button><div class="toast" id="toast"></div>
+<button class="clock-shrink" id="clockShrink" type="button">↙ تصغير الساعة</button><button class="clock-exit" id="clockExit">✕ خروج من وضع الساعة</button><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -367,13 +372,66 @@ function saveFocusRecord(seconds){seconds=Math.max(0,Math.floor(seconds));if(sec
 function dayKey(d){return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
 function prettyFocus(seconds){if(seconds<60)return `${seconds} ث`;const m=Math.floor(seconds/60),h=Math.floor(m/60);return h?`${h} س ${m%60} د`:`${m} د`}
 function renderFocusStats(){
- const now=new Date(),today=dayKey(now),weekStart=new Date(now);weekStart.setHours(0,0,0,0);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));
- const todayRows=focusRecords.filter(r=>dayKey(new Date(r.date))===today),weekRows=focusRecords.filter(r=>new Date(r.date)>=weekStart);
- $('todayFocus').textContent=prettyFocus(todayRows.reduce((a,r)=>a+r.seconds,0));$('weekFocus').textContent=prettyFocus(weekRows.reduce((a,r)=>a+r.seconds,0));$('todaySessions').textContent=todayRows.length;$('weekSessions').textContent=weekRows.length;
- const names=['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];let bars='';
- for(let i=0;i<7;i++){const d=new Date(weekStart);d.setDate(weekStart.getDate()+i);const rows=focusRecords.filter(r=>dayKey(new Date(r.date))===dayKey(d));const secs=rows.reduce((a,r)=>a+r.seconds,0);const mins=Math.round(secs/60);const height=Math.max(3,Math.min(100,secs/Math.max(3600,...weekRows.map(x=>x.seconds))*100));bars+=`<div class="week-day"><b>${mins?mins+'د':'—'}</b><div class="week-bar-track"><div class="week-bar" style="height:${secs?height:2}%"></div></div><small>${names[i]}</small></div>`}
- $('weekBars').innerHTML=bars;
- const recent=[...focusRecords].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);$('recentSessions').innerHTML=recent.length?recent.map(r=>{const d=new Date(r.date);return `<div class="recent-row"><span>${d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})} • ${d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span><b>${prettyFocus(r.seconds)}</b></div>`}).join(''):'<div class="recent-empty">لسه مفيش جلسات مسجلة.<br>ابدأ أول جلسة تركيز وهتظهر هنا.</div>';
+ const now=new Date(),today=dayKey(now);
+ const todayStart=new Date(now);todayStart.setHours(0,0,0,0);
+ const tomorrowStart=new Date(todayStart);tomorrowStart.setDate(tomorrowStart.getDate()+1);
+ const yesterdayStart=new Date(todayStart);yesterdayStart.setDate(yesterdayStart.getDate()-1);
+ const weekStart=new Date(todayStart);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+ const nextWeekStart=new Date(weekStart);nextWeekStart.setDate(nextWeekStart.getDate()+7);
+ const previousWeekStart=new Date(weekStart);previousWeekStart.setDate(previousWeekStart.getDate()-7);
+ const previousWeekCompareEnd=new Date(previousWeekStart.getTime()+(now.getTime()-weekStart.getTime()));
+ const inRange=(r,start,end)=>{const t=new Date(r.date).getTime();return Number.isFinite(t)&&t>=start.getTime()&&t<end.getTime()};
+ const sumSeconds=rows=>rows.reduce((a,r)=>a+Math.max(0,Number(r.seconds)||0),0);
+ const todayRows=focusRecords.filter(r=>inRange(r,todayStart,tomorrowStart));
+ const yesterdayRows=focusRecords.filter(r=>inRange(r,yesterdayStart,todayStart));
+ const weekRows=focusRecords.filter(r=>inRange(r,weekStart,nextWeekStart));
+ const previousWeekRows=focusRecords.filter(r=>inRange(r,previousWeekStart,previousWeekCompareEnd));
+ const todaySeconds=sumSeconds(todayRows),yesterdaySeconds=sumSeconds(yesterdayRows);
+ const weekSeconds=sumSeconds(weekRows),previousWeekSeconds=sumSeconds(previousWeekRows);
+ $('todayFocus').textContent=prettyFocus(todaySeconds);$('weekFocus').textContent=prettyFocus(weekSeconds);
+ $('todaySessions').textContent=todayRows.length;$('weekSessions').textContent=weekRows.length;
+ const setTrend=(id,current,previous,label)=>{
+  const el=$(id);if(!el)return;
+  if(previous===0&&current===0){el.className='stat-trend flat';el.innerHTML='<span class="trend-arrow">→</span><span>لا يوجد تغيير</span>';return;}
+  if(previous===0){el.className='stat-trend up';el.innerHTML='<span class="trend-arrow">↑</span><span>جديد مقارنة بـ '+label+'</span>';return;}
+  if(current===previous){el.className='stat-trend flat';el.innerHTML='<span class="trend-arrow">→</span><span>بدون تغيير عن '+label+'</span>';return;}
+  const up=current>previous,percent=Math.round(Math.abs(current-previous)/previous*100);
+  el.className='stat-trend '+(up?'up':'down');
+  el.innerHTML='<span class="trend-arrow">'+(up?'↑':'↓')+'</span><span>'+(up?'زيادة ':'انخفاض ')+percent+'% عن '+label+'</span>';
+ };
+ setTrend('todayFocusTrend',todaySeconds,yesterdaySeconds,'أمس');
+ setTrend('weekFocusTrend',weekSeconds,previousWeekSeconds,'الأسبوع السابق');
+ setTrend('todaySessionsTrend',todayRows.length,yesterdayRows.length,'أمس');
+ setTrend('weekSessionsTrend',weekRows.length,previousWeekRows.length,'الأسبوع السابق');
+ // Draw a dual-axis line chart for the last 60 days: focus minutes (blue) and sessions (purple).
+ const chartEnd=new Date(todayStart);chartEnd.setDate(chartEnd.getDate()+1);
+ const chartStart=new Date(chartEnd);chartStart.setDate(chartStart.getDate()-60);
+ const points=[];
+ for(let i=0;i<60;i++){
+  const d=new Date(chartStart);d.setDate(chartStart.getDate()+i);
+  const next=new Date(d);next.setDate(next.getDate()+1);
+  const rows=focusRecords.filter(r=>inRange(r,d,next));
+  points.push({date:d,minutes:sumSeconds(rows)/60,sessions:rows.length});
+ }
+ const W=1000,H=270,L=48,R=48,T=18,B=42,plotW=W-L-R,plotH=H-T-B;
+ const maxMinutes=Math.max(4,Math.ceil(Math.max(...points.map(p=>p.minutes),0)/4)*4);
+ const maxSessions=Math.max(4,Math.ceil(Math.max(...points.map(p=>p.sessions),0)/4)*4);
+ const x=i=>L+(i/(points.length-1))*plotW;
+ const yFocus=v=>T+plotH-(v/maxMinutes)*plotH;
+ const ySessions=v=>T+plotH-(v/maxSessions)*plotH;
+ const path=(key,yFn)=>points.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${yFn(p[key]).toFixed(1)}`).join(' ');
+ let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="وقت التركيز والجلسات خلال آخر 60 يوم">`;
+ for(let k=0;k<=4;k++){
+  const yy=T+(plotH*k/4),leftVal=Math.round(maxMinutes*(4-k)/4),rightVal=Math.round(maxSessions*(4-k)/4);
+  svg+=`<line class="grid-line" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text x="${L-10}" y="${yy+4}" text-anchor="end">${leftVal}</text><text x="${W-R+10}" y="${yy+4}" text-anchor="start">${rightVal}</text>`;
+ }
+ svg+=`<path class="focus-line" d="${path('minutes',yFocus)}"/><path class="sessions-line" d="${path('sessions',ySessions)}"/>`;
+ points.forEach((p,i)=>{if(p.minutes>0)svg+=`<circle class="focus-dot" cx="${x(i)}" cy="${yFocus(p.minutes)}" r="2.1"><title>${p.date.toLocaleDateString('en-CA')}: ${prettyFocus(p.minutes*60)}</title></circle>`;if(p.sessions>0)svg+=`<circle class="sessions-dot" cx="${x(i)}" cy="${ySessions(p.sessions)}" r="2"><title>${p.date.toLocaleDateString('en-CA')}: ${p.sessions} جلسة</title></circle>`});
+ for(let i=0;i<60;i+=7){const d=points[i].date,label=`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}`;svg+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle">${label}</text>`}
+ const last=points[59].date;svg+=`<text x="${x(59)}" y="${H-12}" text-anchor="end">${last.getFullYear()}/${pad(last.getMonth()+1)}/${pad(last.getDate())}</text></svg>`;
+ $('activityChart').innerHTML=svg;
+ const recent=[...focusRecords].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
+ $('recentSessions').innerHTML=recent.length?recent.map(r=>{const d=new Date(r.date);return `<div class="recent-row"><span>${d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})} • ${d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span><b>${prettyFocus(r.seconds)}</b></div>`}).join(''):'<div class="recent-empty">لسه مفيش جلسات مسجلة.<br>ابدأ أول جلسة تركيز وهتظهر هنا.</div>';
  $('statsUpdated').textContent='آخر تحديث: '+now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
 }
 renderFocusStats();
@@ -394,7 +452,7 @@ document.querySelectorAll('.theme-chip').forEach(btn=>btn.onclick=()=>{document.
 document.body.classList.remove(...themeNames.map(x=>'theme-'+x));
 function enterClockOnly(){document.body.classList.add('clock-expanded','clock-only');$('clockOnlyBtn').textContent='⤢ تصغير المربعات';$('clockOnlyBtn').setAttribute('aria-pressed','true');$('fullBtn').setAttribute('aria-pressed','true');}
 function exitClockOnly(){document.body.classList.remove('clock-expanded','clock-only');$('clockOnlyBtn').textContent='⛶ تكبير مربعات الساعة';$('clockOnlyBtn').setAttribute('aria-pressed','false');$('fullBtn').setAttribute('aria-pressed','false');}
-$('clockOnlyBtn').onclick=()=>document.body.classList.contains('clock-expanded')?exitClockOnly():enterClockOnly();$('clockExit').onclick=exitClockOnly;
+$('clockOnlyBtn').onclick=()=>document.body.classList.contains('clock-expanded')?exitClockOnly():enterClockOnly();$('clockExit').onclick=exitClockOnly;$('clockShrink').onclick=exitClockOnly;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('statsPage').classList.contains('open'))closeStatsPage();else exitClockOnly()}});
 
 // Background presets and personal uploads (stored locally in this browser)
