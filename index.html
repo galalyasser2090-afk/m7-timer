@@ -271,40 +271,6 @@ body.clock-only .stats-launch{display:none!important}
 @media(max-width:540px){.main-nav{gap:5px}.main-nav-btn{min-width:0;padding:10px 7px;font-size:12px}.page-intro{align-items:flex-start;flex-direction:column;gap:3px}}
 body.clock-only .main-nav,body.clock-only .main-pages{display:none!important}
 
-
-/* Photo backgrounds are displayed in the header banner only. */
-body.has-photo-bg,
-body.light.has-photo-bg{
-  background:#000!important;
-  background-image:none!important;
-}
-.site-header{
-  position:relative;
-  width:100vw;
-  right:calc((100vw - 100%)/2);
-  min-height:clamp(300px,46vh,500px);
-  margin-bottom:28px;
-  padding:0 max(20px,calc((100vw - 1100px)/2)) 28px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  background-color:#000;
-  background-position:center;
-  background-size:cover;
-  background-repeat:no-repeat;
-}
-body.has-photo-bg .site-header{
-  background-image:linear-gradient(135deg,#0009,#000b),var(--timer-photo);
-}
-.site-header>header{width:100%;margin-bottom:38px}
-.site-header>.hero{margin:0 auto;text-align:center}
-body.has-photo-bg .stats-page{background-image:none!important;background-color:#000!important}
-body.clock-only .site-header{display:none!important}
-@media(max-width:540px){
-  .site-header{min-height:300px;padding:0 10px 24px;margin-bottom:20px}
-  .site-header>header{margin-bottom:32px}
-}
-
 </style>
   
 <meta property="og:site_name" content="M7 TIMER">
@@ -324,7 +290,6 @@ body.clock-only .site-header{display:none!important}
 </head>
 <body>
 <div class="wrap">
-<div class="site-header">
 <header>
 <div class="brand">
   <div class="logo">
@@ -338,7 +303,6 @@ body.clock-only .site-header{display:none!important}
  <div class="header-actions"><button class="stats-launch" id="openStats"><span class="pulse-dot"></span> إحصائيات</button><button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">☼</button><button class="icon-btn" id="fullBtn" title="تكبير مربعات الساعة" aria-label="تكبير مربعات الساعة">⛶</button></div>
 </header>
 <div class="hero"><div class="eyebrow">FOCUS • TRACK • ACHIEVE</div><h2>وقتك تحت سيطرتك.</h2><p>اضبط وقتك، ابدأ العد، وخلّي كل ثانية محسوبة.</p></div>
-</div>
 <section class="main-page active" id="clockPage" aria-label="الساعة والمؤقت">
   <div class="page-intro"><strong>مساحة الوقت</strong><span>اختار وضع التوقيت وابدأ</span></div>
 <main class="app">
@@ -584,6 +548,10 @@ function openBackgroundDB(){return new Promise((resolve,reject)=>{const req=inde
 async function saveUploadedBackground(blob){const db=await openBackgroundDB();return new Promise((resolve,reject)=>{const tx=db.transaction('images','readwrite');tx.objectStore('images').put(blob,'custom');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
 async function loadUploadedBackground(){try{const db=await openBackgroundDB();return await new Promise((resolve,reject)=>{const req=db.transaction('images').objectStore('images').get('custom');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)})}catch(e){return null}}
 $('backgroundFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('اختار ملف صورة فقط');return}if(file.size>15*1024*1024){toast('حجم الصورة كبير — اختار صورة أقل من 15 ميجابايت');e.target.value='';return}try{await saveUploadedBackground(file);const url=URL.createObjectURL(file);setPhotoBackground(url,'custom');document.querySelectorAll('.bg-thumb').forEach(x=>x.classList.remove('active'));toast('تم حفظ خلفيتك على هذا الجهاز ✨')}catch(err){toast('تعذر حفظ الصورة في المتصفح')}e.target.value=''});
+// Clear the accidentally saved background image once; keep the background feature available.
+localStorage.removeItem('m7background');
+document.body.classList.remove('has-photo-bg');
+document.body.style.removeProperty('--timer-photo');
 (async()=>{const saved=localStorage.getItem('m7background');if(saved==='custom'){const blob=await loadUploadedBackground();if(blob){const url=URL.createObjectURL(blob);setPhotoBackground(url,'custom');document.querySelectorAll('.bg-thumb').forEach(x=>x.classList.remove('active'))}}else if(backgroundPresets[saved])setPhotoBackground(backgroundPresets[saved],saved)})();
 
 let extraTimers=[],extraId=0;
