@@ -247,6 +247,28 @@ body.clock-only .stats-launch{display:none!important}
 .time-display .digit-unit b{overflow:visible!important}
 @media(max-width:540px){.time-display .roll-cell{min-width:.57em!important;height:1.2em!important}.time-display .digit-unit b.rolling-number{line-height:1.2!important}}
 
+
+/* M7 productivity upgrades */
+.upgrade-panel{max-width:850px;margin:16px auto;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff0b,#ffffff03)}
+.upgrade-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.upgrade-head strong{font-size:13px}.upgrade-muted{color:var(--muted);font-size:11px}
+.upgrade-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.upgrade-row select,.upgrade-row input{min-width:0;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 11px;font:700 12px Cairo,sans-serif}.upgrade-row button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 13px;font:800 12px Cairo,sans-serif}.goal-track{height:9px;border-radius:20px;background:#ffffff12;overflow:hidden;margin-top:11px}.goal-fill{height:100%;width:0;background:linear-gradient(90deg,#45ff9a,#4b91f0);border-radius:20px;box-shadow:0 0 14px #45ff9a55;transition:width .35s}.world-clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.world-clock{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.world-clock small{display:block;color:var(--muted);font-size:10px}.world-clock b{display:block;direction:ltr;text-align:right;font:800 19px Inter,sans-serif;margin-top:5px}.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.achievement{padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;opacity:.42}.achievement.unlocked{opacity:1;border-color:#45ff9a66;box-shadow:0 0 18px #45ff9a12}.achievement span{font-size:22px}.achievement b{display:block;font-size:12px;margin:5px 0}.achievement small{color:var(--muted);font-size:10px}
+@media(max-width:540px){.upgrade-panel{padding:12px}.upgrade-row>*{flex:1}}
+
+/* Organized app sections: compact navigation instead of stacking every tool */
+.main-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;width:min(620px,100%);margin:0 auto 20px;padding:6px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+.main-nav-btn{flex:1;min-width:105px;padding:11px 16px;border-radius:12px;background:transparent;color:var(--muted);font:800 13px Cairo,sans-serif;transition:.2s}
+.main-nav-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 7px 22px #8d6bea35}
+.main-pages{width:100%;max-width:1000px;margin:0 auto;min-height:190px}
+.main-page{animation:pageIn .24s ease both}
+.main-page[hidden]{display:none!important}
+.page-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 15px;padding:0 3px}
+.page-intro strong{font-size:15px}.page-intro span{font-size:11px;color:var(--muted)}
+.main-page .multi,.main-page .upgrade-panel{max-width:none;width:100%;margin:0 0 14px}
+.main-page .upgrade-panel{padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(14px)}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){.main-nav{gap:5px}.main-nav-btn{min-width:0;padding:10px 7px;font-size:12px}.page-intro{align-items:flex-start;flex-direction:column;gap:3px}}
+body.clock-only .main-nav,body.clock-only .main-pages{display:none!important}
+
 </style>
   
 <meta property="og:site_name" content="M7 TIMER">
@@ -271,6 +293,8 @@ body.clock-only .stats-launch{display:none!important}
  <div class="header-actions"><button class="stats-launch" id="openStats"><span class="pulse-dot"></span> إحصائيات</button><button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">☼</button><button class="icon-btn" id="fullBtn" title="تكبير مربعات الساعة" aria-label="تكبير مربعات الساعة">⛶</button></div>
 </header>
 <div class="hero"><div class="eyebrow">FOCUS • TRACK • ACHIEVE</div><h2>وقتك تحت سيطرتك.</h2><p>اضبط وقتك، ابدأ العد، وخلّي كل ثانية محسوبة.</p></div>
+<section class="main-page active" id="clockPage" aria-label="الساعة والمؤقت">
+  <div class="page-intro"><strong>مساحة الوقت</strong><span>اختار وضع التوقيت وابدأ</span></div>
 <main class="app">
  <div class="tabs"><button class="tab active" data-mode="down">عد تنازلي</button><button class="tab" data-mode="up">ساعة إيقاف</button></div>
  <section id="countdown">
@@ -301,11 +325,39 @@ body.clock-only .stats-launch{display:none!important}
   <div class="status" id="stopStatus">ابدأ قياس الوقت من الصفر</div>
  </section>
 </main>
+</section>
+<nav class="main-nav" aria-label="أقسام الموقع">
+ <button class="main-nav-btn active" data-page="clockPage">⏱️ الساعة</button>
+ <button class="main-nav-btn" data-page="toolsPage">🧰 أدواتي</button>
+ <button class="main-nav-btn" data-page="focusPage">🎧 التركيز</button>
+</nav>
+<div class="main-pages">
+ <section class="main-page" id="toolsPage" aria-label="أدوات الوقت" hidden>
+  <div class="page-intro"><strong>أدوات إدارة الوقت</strong><span>كل أدواتك الإضافية في مكان واحد</span></div>
 <section class="multi">
  <div class="section-title"><h3>تايمرات متعددة</h3><span>شغّل أكتر من عداد في نفس الوقت</span></div>
  <div class="add-row"><input id="timerName" maxlength="35" placeholder="اسم التايمر (مثلاً: مذاكرة)"><button class="mini-btn" id="addTimer">＋ إضافة</button></div>
  <div class="timer-list" id="timerList"><div class="empty" id="emptyTimers">لسه مفيش تايمرات إضافية — أضف تايمر جديد.</div></div>
 </section>
+<section class="upgrade-panel" aria-label="أدوات الإنتاجية">
+ <div class="upgrade-head"><strong>🎯 هدفك اليومي</strong><span class="upgrade-muted" id="goalLabel">0 / 120 دقيقة</span></div>
+ <div class="upgrade-row"><label for="dailyGoal" class="upgrade-muted">حدد هدف التركيز بالدقائق</label><input id="dailyGoal" type="number" min="5" max="1440" step="5" value="120"><button id="saveGoal">حفظ الهدف</button></div>
+ <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+ <div class="upgrade-muted" id="goalMessage" style="margin-top:8px">كل دقيقة بتقربك من هدفك.</div>
+</section>
+ </section>
+ <section class="main-page" id="focusPage" aria-label="أدوات التركيز" hidden>
+  <div class="page-intro"><strong>مساحة التركيز</strong><span>جهّز أجواء تساعدك على الإنجاز</span></div>
+<section class="upgrade-panel">
+ <div class="upgrade-head"><strong>🎧 أجواء التركيز</strong><span class="upgrade-muted">صوت هادئ أثناء العمل</span></div>
+ <div class="upgrade-row"><select id="ambienceType" aria-label="نوع صوت التركيز"><option value="rain">مطر</option><option value="brown">ضوضاء بنية</option><option value="tone">نغمة هادئة</option></select><button id="ambienceToggle">▶ تشغيل أجواء التركيز</button><span class="upgrade-muted" id="ambienceStatus">متوقف</span></div>
+</section>
+<section class="upgrade-panel">
+ <div class="upgrade-head"><strong>🌍 الساعة العالمية</strong><span class="upgrade-muted">الوقت في مدن مختلفة</span></div>
+ <div class="world-clocks" id="worldClocks"></div>
+</section>
+ </section>
+</div>
 <footer>M7 DESIGN © 2026 — MADE TO VALUE YOUR TIME</footer>
 </div>
 <section class="stats-page" id="statsPage" aria-label="لوحة الإحصائيات" aria-hidden="true">
@@ -317,8 +369,13 @@ body.clock-only .stats-launch{display:none!important}
    <div class="stat-card"><span>تركيز الأسبوع</span><b id="weekFocus">0 د</b><div class="stat-trend" id="weekFocusTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
    <div class="stat-card"><span>جلسات اليوم</span><b id="todaySessions">0</b><div class="stat-trend" id="todaySessionsTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
    <div class="stat-card"><span>جلسات الأسبوع</span><b id="weekSessions">0</b><div class="stat-trend" id="weekSessionsTrend"><span class="trend-arrow">→</span><span>بدون مقارنة</span></div></div>
+   <div class="stat-card"><span>إجمالي التركيز</span><b id="allFocus">0 د</b><div class="stat-trend flat"><span class="trend-arrow">∞</span><span>من أول استخدام</span></div></div>
+   <div class="stat-card"><span>إجمالي الجلسات</span><b id="allSessions">0</b><div class="stat-trend flat"><span class="trend-arrow">◎</span><span>كل الجلسات المسجلة</span></div></div>
+   <div class="stat-card"><span>متوسط الجلسة</span><b id="avgSession">0 د</b><div class="stat-trend flat"><span class="trend-arrow">◷</span><span>متوسط وقت التركيز</span></div></div>
+   <div class="stat-card"><span>أطول سلسلة أيام</span><b id="bestStreak">0</b><div class="stat-trend flat"><span class="trend-arrow">🔥</span><span>أيام متتالية</span></div></div>
   </div>
   <div class="stats-foot"><span>يتم حفظ بياناتك تلقائيًا على هذا الجهاز</span><span id="statsUpdated">تحديث مباشر</span></div>
+  <div class="stats-box" style="margin:0 0 14px"><h3>🏆 إنجازاتك</h3><div class="achievement-grid" id="achievementGrid"></div></div>
   <div class="stats-lower">
    <div class="stats-box chart-box"><div class="chart-heading"><h3>نشاطك وإحصائياتك</h3><div class="chart-legend"><span><i class="legend-blue"></i>وقت التركيز</span><span><i class="legend-purple"></i>عدد الجلسات</span></div></div><div class="activity-chart" id="activityChart" role="img" aria-label="رسم بياني لوقت التركيز وعدد الجلسات خلال آخر 60 يوم"></div></div>
    <div class="stats-box"><h3>آخر جلسات التركيز</h3><div class="recent-list" id="recentSessions"><div class="recent-empty">لسه مفيش جلسات مسجلة.</div></div></div>
@@ -368,9 +425,14 @@ renderFavoriteTimers();
 // Focus statistics are stored locally by calendar date.
 let focusRecords=[];try{focusRecords=JSON.parse(localStorage.getItem('m7FocusRecords')||'[]');if(!Array.isArray(focusRecords))focusRecords=[]}catch(e){focusRecords=[]}
 // localStorage is browser-profile/device specific and survives closing the tab or browser. It is not shared with other devices.
-function saveFocusRecord(seconds,type='countdown'){seconds=Math.max(0,Math.floor(seconds));if(seconds<5)return;focusRecords.push({date:new Date().toISOString(),seconds,type});focusRecords=focusRecords.slice(-1000);try{localStorage.setItem('m7FocusRecords',JSON.stringify(focusRecords))}catch(e){toast('مساحة التخزين ممتلئة؛ لم نتمكن من حفظ الإحصائيات')}renderFocusStats()}
+function saveFocusRecord(seconds){seconds=Math.max(0,Math.floor(seconds));if(seconds<5)return;focusRecords.push({date:new Date().toISOString(),seconds});focusRecords=focusRecords.slice(-1000);try{localStorage.setItem('m7FocusRecords',JSON.stringify(focusRecords))}catch(e){toast('مساحة التخزين ممتلئة؛ لم نتمكن من حفظ الإحصائيات')}renderFocusStats()}
 function dayKey(d){return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
 function prettyFocus(seconds){if(seconds<60)return `${seconds} ث`;const m=Math.floor(seconds/60),h=Math.floor(m/60);return h?`${h} س ${m%60} د`:`${m} د`}
+let dailyGoal=Number(localStorage.getItem('m7DailyGoal')||120);if(!Number.isFinite(dailyGoal)||dailyGoal<5)dailyGoal=120;
+$('dailyGoal').value=dailyGoal;
+$('saveGoal').onclick=()=>{dailyGoal=Math.max(5,Math.min(1440,Number($('dailyGoal').value)||120));$('dailyGoal').value=dailyGoal;localStorage.setItem('m7DailyGoal',String(dailyGoal));renderFocusStats();toast('تم حفظ هدفك اليومي 🎯')};
+function renderGoal(todaySeconds){const mins=Math.floor(todaySeconds/60),pct=Math.min(100,mins/dailyGoal*100);$('goalLabel').textContent=`${mins} / ${dailyGoal} دقيقة`;$('goalFill').style.width=pct+'%';$('goalMessage').textContent=pct>=100?'🏆 حققت هدفك اليومي! استمر بنفس القوة.':`باقي ${Math.max(0,dailyGoal-mins)} دقيقة وتحقق هدفك.`}
+function renderAchievements(){const totalSeconds=focusRecords.reduce((a,r)=>a+(Number(r.seconds)||0),0),days=new Set(focusRecords.map(r=>new Date(r.date).toDateString())).size;const defs=[['🌱','أول خطوة','سجّل أول جلسة',focusRecords.length>=1],['🔥','5 جلسات','أكمل خمس جلسات تركيز',focusRecords.length>=5],['⚡','10 جلسات','أكمل عشر جلسات تركيز',focusRecords.length>=10],['⏱️','ساعة تركيز','اجمع 60 دقيقة تركيز',totalSeconds>=3600],['💎','5 ساعات','اجمع 5 ساعات تركيز',totalSeconds>=18000],['📅','ثلاثة أيام','استخدم التايمر في 3 أيام مختلفة',days>=3],['👑','10 أيام','استخدم التايمر في 10 أيام مختلفة',days>=10]];$('achievementGrid').innerHTML=defs.map(a=>`<div class="achievement ${a[3]?'unlocked':''}"><span>${a[0]}</span><b>${a[1]}</b><small>${a[2]} ${a[3]?'• تم فتحها':'• لم تُفتح بعد'}</small></div>`).join('')}
 function renderFocusStats(){
  const now=new Date(),today=dayKey(now);
  const todayStart=new Date(now);todayStart.setHours(0,0,0,0);
@@ -386,7 +448,9 @@ function renderFocusStats(){
  const yesterdayRows=focusRecords.filter(r=>inRange(r,yesterdayStart,todayStart));
  const weekRows=focusRecords.filter(r=>inRange(r,weekStart,nextWeekStart));
  const previousWeekRows=focusRecords.filter(r=>inRange(r,previousWeekStart,previousWeekCompareEnd));
- const todaySeconds=sumSeconds(todayRows),yesterdaySeconds=sumSeconds(yesterdayRows);
+ const todaySeconds=sumSeconds(todayRows),yesterdaySeconds=sumSeconds(yesterdayRows);renderGoal(todaySeconds);renderAchievements();
+ const allSeconds=sumSeconds(focusRecords);$('allFocus').textContent=prettyFocus(allSeconds);$('allSessions').textContent=focusRecords.length;$('avgSession').textContent=prettyFocus(focusRecords.length?allSeconds/focusRecords.length:0);
+ const daySet=new Set(focusRecords.map(r=>{const d=new Date(r.date);return Number.isFinite(d.getTime())?dayKey(d):''}).filter(Boolean));let best=0,run=0;const dates=[...daySet].map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m,d)}).sort((a,b)=>a-b);let prev=null;for(const d of dates){if(prev&&((d-prev)/86400000)===1)run++;else run=1;best=Math.max(best,run);prev=d}$('bestStreak').textContent=best;
  const weekSeconds=sumSeconds(weekRows),previousWeekSeconds=sumSeconds(previousWeekRows);
  $('todayFocus').textContent=prettyFocus(todaySeconds);$('weekFocus').textContent=prettyFocus(weekSeconds);
  $('todaySessions').textContent=todayRows.length;$('weekSessions').textContent=weekRows.length;
@@ -439,12 +503,13 @@ function openStatsPage(){renderFocusStats();$('statsPage').classList.add('open')
 function closeStatsPage(){$('statsPage').classList.remove('open');$('statsPage').setAttribute('aria-hidden','true');document.body.classList.remove('stats-open')}
 $('openStats').onclick=openStatsPage;$('closeStats').onclick=closeStatsPage;
 let sessionStartedAt=0,sessionElapsedMs=0;
-let lastStopKey='',stopSessionStartedAt=0;
-function finishStopwatchRecord(){if(!stopSessionStartedAt)return;const seconds=(Date.now()-stopSessionStartedAt)/1000;stopSessionStartedAt=0;saveFocusRecord(seconds,'stopwatch')}
-window.addEventListener('pagehide',()=>{if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}if(sessionElapsedMs>0){const seconds=sessionElapsedMs/1000;sessionElapsedMs=0;saveFocusRecord(seconds,'countdown')}if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false}finishStopwatchRecord()});
+let lastStopKey='';
+window.addEventListener('pagehide',()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false}finishStopwatchSegment();if(sessionStartedAt){sessionElapsedMs+=Date.now()-sessionStartedAt;sessionStartedAt=0}if(sessionElapsedMs>0){const seconds=sessionElapsedMs/1000;sessionElapsedMs=0;saveFocusRecord(seconds)}});
 function stopTick(){if(!stopRunning)return;let ms=stopElapsed+(Date.now()-stopStarted);let sec=ms/1000;const parts=format(sec).split(':');const key=parts.join(':');if(key!==lastStopKey){updateRollingDisplay($('stopDisplay'),parts);lastStopKey=key}$('stopHundredths').textContent=pad(Math.floor(ms%1000/10))+' جزء من الثانية';stopRaf=requestAnimationFrame(stopTick)}
-$('stopStart').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false;cancelAnimationFrame(stopRaf);finishStopwatchRecord();$('stopStart').textContent='▶ استكمال';$('stopStatus').textContent='متوقف مؤقتًا'}else{stopStarted=Date.now();stopSessionStartedAt=Date.now();stopRunning=true;$('stopStart').textContent='Ⅱ إيقاف مؤقت';$('stopStatus').textContent='يتم حساب الوقت';stopTick()}};
-$('stopReset').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false}finishStopwatchRecord();stopElapsed=0;cancelAnimationFrame(stopRaf);updateRollingDisplay($('stopDisplay'),['00','00','00']);lastStopKey='00:00:00';$('stopHundredths').textContent='00 جزء من الثانية';$('stopStart').textContent='▶ ابدأ';$('stopStatus').textContent='تم تصفير ساعة الإيقاف'};
+let stopSegmentStarted=0,stopSegmentMs=0;
+function finishStopwatchSegment(){if(stopSegmentStarted){stopSegmentMs+=Date.now()-stopSegmentStarted;stopSegmentStarted=0}if(stopSegmentMs>=5000){saveFocusRecord(stopSegmentMs/1000);stopSegmentMs=0}else if(stopSegmentMs>0){stopSegmentMs=0}}
+$('stopStart').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false;cancelAnimationFrame(stopRaf);finishStopwatchSegment();$('stopStart').textContent='▶ استكمال';$('stopStatus').textContent='متوقف مؤقتًا — تم حفظ جلسة الإيقاف'}else{stopStarted=Date.now();stopSegmentStarted=Date.now();stopRunning=true;$('stopStart').textContent='Ⅱ إيقاف مؤقت';$('stopStatus').textContent='يتم حساب الوقت';stopTick()}};
+$('stopReset').onclick=()=>{if(stopRunning){stopElapsed+=Date.now()-stopStarted;stopRunning=false;cancelAnimationFrame(stopRaf)}finishStopwatchSegment();stopElapsed=0;cancelAnimationFrame(stopRaf);updateRollingDisplay($('stopDisplay'),['00','00','00']);lastStopKey='00:00:00';$('stopHundredths').textContent='00 جزء من الثانية';$('stopStart').textContent='▶ ابدأ';$('stopStatus').textContent='تم تصفير ساعة الإيقاف وحفظ الجلسة'};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('countdown').hidden=mode!=='down';$('stopwatch').hidden=mode!=='up'});
 $('themeBtn').style.display='none';document.body.classList.remove('light');
 $('fullBtn').onclick=()=>document.body.classList.contains('clock-expanded')?exitClockOnly():enterClockOnly();
@@ -483,6 +548,30 @@ setInterval(()=>{let changed=false;extraTimers.forEach(t=>{if(t.running){t.left=
 // Persist sound and appearance preferences.
 try{const snd=JSON.parse(localStorage.getItem('m7SoundPrefs')||'null');if(snd){$('alarmSound').value=snd.kind||'classic';$('muteAlarm').checked=!!snd.mute;$('alarmVolume').value=snd.volume??65}}catch(e){}
 ['alarmSound','muteAlarm','alarmVolume'].forEach(id=>$(id).addEventListener('change',()=>{localStorage.setItem('m7SoundPrefs',JSON.stringify({kind:$('alarmSound').value,mute:$('muteAlarm').checked,volume:$('alarmVolume').value}))}));
+// World clock updates using each city's local time zone.
+const worldCities=[['القاهرة','Africa/Cairo'],['الرياض','Asia/Riyadh'],['دبي','Asia/Dubai'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']];
+function renderWorldClocks(){ $('worldClocks').innerHTML=worldCities.map(([name,tz])=>`<div class="world-clock"><small>${name}</small><b data-zone="${tz}">--:--:--</b></div>`).join('');updateWorldClocks() }
+function updateWorldClocks(){document.querySelectorAll('[data-zone]').forEach(el=>{try{el.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:el.dataset.zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}catch(e){}})}
+renderWorldClocks();setInterval(updateWorldClocks,1000);
+// Generated ambience audio; no external files or downloads are required.
+let ambienceCtx=null,ambienceSource=null,ambienceGain=null,ambienceOn=false;
+function stopAmbience(){if(ambienceSource){try{ambienceSource.stop()}catch(e){}ambienceSource=null}if(ambienceCtx){ambienceCtx.close().catch(()=>{});ambienceCtx=null}ambienceOn=false;$('ambienceToggle').textContent='▶ تشغيل أجواء التركيز';$('ambienceStatus').textContent='متوقف'}
+$('ambienceToggle').onclick=async()=>{if(ambienceOn){stopAmbience();return}try{ambienceCtx=new(window.AudioContext||window.webkitAudioContext)();ambienceGain=ambienceCtx.createGain();ambienceGain.gain.value=.045;ambienceGain.connect(ambienceCtx.destination);const type=$('ambienceType').value;if(type==='tone'){const osc=ambienceCtx.createOscillator();osc.type='sine';osc.frequency.value=174;osc.connect(ambienceGain);osc.start();ambienceSource=osc}else{const buffer=ambienceCtx.createBuffer(1,ambienceCtx.sampleRate*3,ambienceCtx.sampleRate),data=buffer.getChannelData(0);let last=0;for(let i=0;i<data.length;i++){const white=Math.random()*2-1;last=type==='brown'?(last+.02*white)/1.02:last*.96+white*.04;data[i]=type==='brown'?last*3.5:white*.22}const src=ambienceCtx.createBufferSource();src.buffer=buffer;src.loop=true;const filter=ambienceCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=type==='rain'?1800:500;src.connect(filter);filter.connect(ambienceGain);src.start();ambienceSource=src}ambienceOn=true;$('ambienceToggle').textContent='Ⅱ إيقاف أجواء التركيز';$('ambienceStatus').textContent='يعمل الآن'}catch(e){stopAmbience();toast('المتصفح لا يدعم تشغيل الصوت')}};
+window.addEventListener('pagehide',stopAmbience);
+
+// Main section navigation: show one workspace at a time.
+document.querySelectorAll('.main-nav-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ const target=btn.dataset.page;
+ document.querySelectorAll('.main-nav-btn').forEach(x=>x.classList.toggle('active',x===btn));
+ document.querySelectorAll('.main-page').forEach(page=>{const active=page.id===target;page.hidden=!active;page.classList.toggle('active',active)});
+}));
+// Basic deterrents against casual copying (not true source-code security).
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ const k=(e.key||'').toLowerCase();
+ if(k==='f12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(k))||(e.ctrlKey&&['u','s'].includes(k))){e.preventDefault();e.stopPropagation();toast('M7 TIMER — هذا الاختصار غير متاح');}
+});
+
 total=remaining=readInputs();renderCountdown();
 </script>
 </body>
